@@ -103,12 +103,11 @@ const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeUR
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 function confetti(el){const r=el.getBoundingClientRect();for(let i=0;i<30;i++){const c=document.createElement('i');c.className='cf';c.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+Math.min(r.height/2,220))+'px;background:'+COL[i%4]+';--x:'+(Math.random()-.5)*600+'px;--y:'+(-120-Math.random()*260)+'px;--r:'+Math.random()*720+'deg';document.body.append(c);setTimeout(()=>c.remove(),1700)}}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function count(el,delay){const t=el.textContent,v=+t.replace(/\D/g,''),pre=t.replace(/[\d.]+$/,'');if(still)return;el.textContent=pre+'0';setTimeout(()=>{const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1800),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(Math.round(v*e));if(p<1)requestAnimationFrame(f)})(t0)},delay)}
+function count(el,delay){const t=el.textContent,v=+t.replace(/\D/g,''),pre=t.replace(/[\d.]+$/,'');if(still)return;el.textContent=pre+'0';setTimeout(()=>{const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/650),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(Math.round(v*e));if(p<1)requestAnimationFrame(f)})(t0)},delay)}
 const nums=[...$$('.facts b'),...$$('.price b')];
 nums.forEach(b=>{const t=b.textContent;if(!still)b.textContent=t.replace(/[\d.]+$/,'')+'0';b.dataset.t=t});
-const io2=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io2.unobserve(x.target);const g=x.target;if(g.classList.contains('price')){setTimeout(()=>{const r=g.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.25)confetti(g)},650)}$$('b',g).forEach((b,i)=>{b.textContent=b.dataset.t;count(b,i*220)})}),{threshold:.35});
+const io2=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io2.unobserve(x.target);const g=x.target;if(g.classList.contains('price')){setTimeout(()=>{const r=g.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.25)confetti(g)},450)}$$('b',g).forEach((b,i)=>{b.textContent=b.dataset.t;count(b,i*60)})}),{threshold:.15});
 $$('.facts,.price').forEach(g=>io2.observe(g));
-$$('.facts').forEach(g=>io2.observe(g));
 // scroll motion
 const dv=$$('.div'),bar=$('.bar'),rider=$('.rider');
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
