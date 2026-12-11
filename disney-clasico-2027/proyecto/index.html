@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script>(function(){try{var t=localStorage.getItem('qv-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}})()</script>
+<script>(function(){try{var t=localStorage.getItem('qv-theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}})()</script>
 <script>try{history.scrollRestoration="manual";if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}scrollTo(0,0);addEventListener("pageshow",function(){scrollTo(0,0)});addEventListener("load",function(){scrollTo(0,0)})</script>
 <script>setTimeout(function(){document.documentElement.classList.remove("intro-on")},13500)</script>
 </head>

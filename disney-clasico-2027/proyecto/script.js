@@ -1,10 +1,9 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 // theme switch
-(function(){const b=$('#theme-switch');if(!b)return;const r=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
-const cur=()=>{try{const s=localStorage.getItem('qv-theme');if(s==='dark'||s==='light')return s}catch(e){}return mq.matches?'dark':'light'};
+(function(){const b=$('#theme-switch');if(!b)return;const r=document.documentElement;
+const cur=()=>{try{if(localStorage.getItem('qv-theme')==='dark')return 'dark'}catch(e){}return 'light'};
 const sync=()=>{const d=cur()==='dark';b.setAttribute('aria-checked',String(d));b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro')};
 b.onclick=()=>{const n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('qv-theme',n)}catch(e){}sync()};
-if(mq.addEventListener)mq.addEventListener('change',()=>{try{if(!localStorage.getItem('qv-theme'))sync()}catch(e){sync()}});
 sync()})();
 // carousel
 const slides=$$('.slide'),dots=$('.dots');let cur=0,timer;
