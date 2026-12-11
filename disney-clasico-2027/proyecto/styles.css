@@ -2,8 +2,8 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1236;--ink:#f3f4ff;--sky:#161b4f;--blush:#2a1630;--card:#1a2060;--muted:#aab0e0}}
 :root[data-theme="dark"]{--bg:#0e1236;--ink:#f3f4ff;--sky:#161b4f;--blush:#2a1630;--card:#1a2060;--muted:#aab0e0}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--sat) + 64px);overflow-x:hidden;scrollbar-gutter:stable}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden;transition:background-color .25s ease,color .25s ease}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--sat) + 64px);scrollbar-gutter:stable}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip;transition:background-color .25s ease,color .25s ease}
 :root{padding-top:var(--sat);padding-bottom:var(--sab)}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08}
 h2{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;color:var(--blue)}

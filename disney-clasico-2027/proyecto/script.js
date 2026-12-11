@@ -15,9 +15,10 @@ slides.forEach((s,i)=>{const f=document.createElement('div');f.className='fx';FX
 slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Diapositiva '+(i+1));b.onclick=()=>go(i,true);dots.append(b)});
 function go(i,manual){cur=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('on',j===cur));$$('button',dots).forEach((b,j)=>{b.classList.remove('on');if(j===cur){void b.offsetWidth;b.classList.add('on')}});clearInterval(timer);timer=setInterval(()=>go(cur+1),6000)}
 go(0);
-let sx=null;const hero=$('#hero');
-hero.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
-hero.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(cur+(d<0?1:-1));sx=null});
+let sx=null,sy=null;const hero=$('#hero');
+hero.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+hero.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)go(cur+(dx<0?1:-1));sx=sy=null});
+(function(){let lw=innerWidth;const lock=()=>{if(innerWidth<=760)hero.style.height=Math.max(560,innerHeight)+'px';else hero.style.height=''};lock();addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;lock()}})})();
 // parks
 const parks={
   'Magic Kingdom':{d:'El parque más emblemático de Disney, con el Castillo de Cenicienta. Día 20 de julio.',mob:'img/parques/magic-kingdom-mobile.webp'},
