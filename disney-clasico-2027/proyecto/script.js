@@ -1,9 +1,9 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 // theme switch
-(function(){const b=$('#theme-switch');if(!b)return;const r=document.documentElement;
+(function(){const bs=$$('.theme-switch');if(!bs.length)return;const r=document.documentElement;
 const cur=()=>{try{if(localStorage.getItem('qv-theme')==='dark')return 'dark'}catch(e){}return 'light'};
-const sync=()=>{const d=cur()==='dark';b.setAttribute('aria-checked',String(d));b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro')};
-b.onclick=()=>{const n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('qv-theme',n)}catch(e){}sync()};
+const sync=()=>{const d=cur()==='dark',lbl=d?'Cambiar a modo claro':'Cambiar a modo oscuro';bs.forEach(b=>{b.setAttribute('aria-checked',String(d));b.setAttribute('aria-label',lbl)})};
+bs.forEach(b=>{b.onclick=()=>{const n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('qv-theme',n)}catch(e){}sync()}});
 sync()})();
 // carousel
 const slides=$$('.slide'),dots=$('.dots');let cur=0,timer;
@@ -31,7 +31,8 @@ const parks={
   'Busch Gardens':{d:'Montañas rusas y vida animal en Tampa, a hora y media de Orlando. Día 22 de julio.',pc:'img/parques/busch.webp',mob:'img/parques/busch-mobile.webp'}
 };
 const pb=$('#parks'),pi=$('#parkinfo');
-Object.keys(parks).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{$$('button',pb).forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=parks[k],pic=p.pc||p.mob?`<div class="park-media${!p.pc?' is-portrait':''}"><picture>${p.mob?`<source media="(max-width: 759px)" srcset="${p.mob}">`:''}<img src="${p.pc||p.mob}" alt="${k}" loading="lazy"></picture></div>`:'';pi.innerHTML=`<div class="park-card anim${pic?' has-pic':''}">${pic}<div class="park-copy"><h3>${k}</h3><p>${p.d}</p></div></div>`};pb.append(b);if(!i)b.click()});
+Object.keys(parks).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{$$('button',pb).forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=parks[k],pic=p.pc||p.mob?`<div class="park-media${!p.pc?' is-portrait':''}"><picture>${p.mob?`<source media="(max-width: 759px)" srcset="${p.mob}">`:''}<img src="${p.pc||p.mob}" alt="${k}" decoding="async"></picture></div>`:'';pi.innerHTML=`<div class="park-card anim${pic?' has-pic':''}">${pic}<div class="park-copy"><h3>${k}</h3><p>${p.d}</p></div></div>`};pb.append(b);if(!i)b.click()});
+(function(){const sec=$('#parques');if(!sec)return;const warm=()=>{const mob=innerWidth<=759;Object.values(parks).forEach(p=>{const u=mob?(p.mob||p.pc):(p.pc||p.mob);if(u){const im=new Image();im.decoding='async';im.src=u}})};if('IntersectionObserver' in window){const po=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){po.disconnect();warm()}},{rootMargin:'450px 0px'});po.observe(sec)}else warm()})();
 // itinerary
 const days=[[13,'Mar','Corrientes','¡Comienza la aventura!','Encuentro en el Shopping Centenario de Corrientes y salida en bus a Asunción, donde empieza el viaje internacional.',''],
 [14,'Mié','Asunción · Panamá · Orlando','Bienvenidos a Orlando','Conexión en Panamá y llegada a Orlando. Paramos en Walmart para compras y vamos al hotel.','Cena: Golden Corral'],

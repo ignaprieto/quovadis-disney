@@ -408,3 +408,14 @@ h2{background:linear-gradient(var(--red),var(--red)) 0 100%/0 4px no-repeat;padd
 .hasimg svg.scene{display:none}
 html{scroll-padding-top:calc(var(--sat) + 64px)}
 .reveal{will-change:auto}
+
+/* menu mobile switch, parques sin flash azul */
+.park-media{background:transparent}
+.nav-theme{display:none}
+@media(max-width:980px){
+ #theme-switch{display:none}
+ nav a.cta{margin-left:auto}
+ .nav-theme{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0 .2rem;font:600 1.15rem Fraunces,serif;color:var(--ink);opacity:0;transform:translateX(-24px);transition:opacity .4s,transform .4s}
+ nav.open .nav-theme{opacity:1;transform:none;transition-delay:.58s}
+ .nav-theme .theme-switch{margin:0}
+}
