@@ -425,3 +425,7 @@ html{scroll-padding-top:calc(var(--sat) + 64px)}
  .toon,.toon.pic{width:74px;top:-56px;left:auto;right:1rem}
  .toon .hand{display:none}
 }
+
+/* intro PC: fade sin reflow ni composicion de cabina ya oculta */
+#intro{will-change:opacity;transition:opacity .5s ease,visibility 0s .5s}
+#intro.end .cab3d{display:none}

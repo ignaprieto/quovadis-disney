@@ -122,7 +122,7 @@ let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{
 const CASTLE_IMG=''; // foto propia del castillo (URL o data URI). Vacío = ilustración
 (function(){const it=document.getElementById('intro');if(!it)return;const root=document.documentElement;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function done(){if(it.dataset.done)return;it.dataset.done=1;root.classList.add('hero-go');root.classList.remove('intro-on');go(0);requestAnimationFrame(()=>it.classList.add('end'));setTimeout(()=>it.remove(),900)}
+function done(){if(it.dataset.done)return;it.dataset.done=1;if(!root.classList.contains('hero-go')){root.classList.add('hero-go');go(0)}it.classList.add('end');setTimeout(()=>{root.classList.remove('intro-on');it.remove()},550)}
 if(reduce){it.remove();root.classList.remove('intro-on');return}
 if(CASTLE_IMG)$$('.cimg',it).forEach(e=>e.style.backgroundImage='url("'+CASTLE_IMG+'")');
 const cab=$('#cabin'),T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
@@ -133,7 +133,7 @@ const pre=Promise.race([new Promise(r=>{if(!first)return r();const im=new Image(
 pre.then(()=>{
 at(150,()=>it.classList.add('open'));
 at(950,()=>{cab.style.setProperty('--tx','0px');cab.style.setProperty('--ty','0px');cab.style.setProperty('--s',innerWidth<700?2.6:3.2);it.classList.add('zoom','reveal')});
-at(1750,()=>it.classList.add('title'));at(2400,()=>root.classList.add('hero-go'));
+at(1750,()=>it.classList.add('title'));at(2400,()=>{root.classList.add('hero-go');go(0)});
 at(3100,()=>{removeEventListener('pointermove',move);done()});});
 $('.iskip',it).onclick=()=>{T.forEach(clearTimeout);done()};
 })();
