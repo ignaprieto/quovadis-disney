@@ -419,3 +419,9 @@ html{scroll-padding-top:calc(var(--sat) + 64px)}
  nav.open .nav-theme{opacity:1;transform:none;transition-delay:.58s}
  .nav-theme .theme-switch{margin:0}
 }
+
+/* personajes en mobile: visibles arriba a la derecha sin tapar titulos */
+@media(max-width:760px){
+ .toon,.toon.pic{width:74px;top:-56px;left:auto;right:1rem}
+ .toon .hand{display:none}
+}
