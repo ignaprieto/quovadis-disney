@@ -1,0 +1,3 @@
+﻿Pone aca los PNG o WebP con fondo transparente, con estos nombres (o edita la lista PERSONAJES al final de script.js):
+mickey.png, minnie.png, donald.png, daisy.png, goofy.png, pluto.png, stitch.png, chip.png
+Tamano recomendado: unos 400px de alto, de cuerpo entero o busto. Los que falten se saltean.

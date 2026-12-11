@@ -1,0 +1,183 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// theme switch
+(function(){const b=$('#theme-switch');if(!b)return;const r=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');
+const cur=()=>{try{const s=localStorage.getItem('qv-theme');if(s==='dark'||s==='light')return s}catch(e){}return mq.matches?'dark':'light'};
+const sync=()=>{const d=cur()==='dark';b.setAttribute('aria-checked',String(d));b.setAttribute('aria-label',d?'Cambiar a modo claro':'Cambiar a modo oscuro')};
+b.onclick=()=>{const n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('qv-theme',n)}catch(e){}sync()};
+if(mq.addEventListener)mq.addEventListener('change',()=>{try{if(!localStorage.getItem('qv-theme'))sync()}catch(e){sync()}});
+sync()})();
+// carousel
+const slides=$$('.slide'),dots=$('.dots');let cur=0,timer;
+const HERO_MOBILE=['img/image1-hero-mobile.webp','img/image2-hero-mobile.webp','',''];
+const HERO_IMGS=['img/image1-hero.webp','img/image2-hero.webp','','']; // pegá acá una foto por diapositiva (URL propia o data URI)
+slides.forEach((s,i)=>{if(HERO_IMGS[i]){const p=document.createElement('div');p.className='photo';p.style.setProperty('--img','url("'+HERO_IMGS[i]+'")');if(HERO_MOBILE[i]){p.style.setProperty('--imgm','url("'+HERO_MOBILE[i]+'")');p.classList.add('hasm')}s.prepend(p);s.classList.add('hasimg')}});
+const FX=[['fw','st'],['bl','st'],['fw','sh'],['bl','st']],COL=['#e41e2b','#fff','#2d3592','#ffd24d'];
+slides.forEach((s,i)=>{const f=document.createElement('div');f.className='fx';FX[i].forEach(t=>{const n={fw:3,bl:5,st:6,sh:2}[t];for(let k=0;k<n;k++){const e=document.createElement('i');e.className=t;e.style.cssText='left:'+Math.random()*90+'%;'+(t==='bl'?'':'top:'+Math.random()*50+'%;')+'animation-delay:'+Math.random()*6+'s;--c:'+COL[k%4];f.append(e)}});s.insertBefore(f,s.querySelector('.copy'))});
+slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Diapositiva '+(i+1));b.onclick=()=>go(i,true);dots.append(b)});
+function go(i,manual){cur=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('on',j===cur));$$('button',dots).forEach((b,j)=>{b.classList.remove('on');if(j===cur){void b.offsetWidth;b.classList.add('on')}});clearInterval(timer);timer=setInterval(()=>go(cur+1),6000)}
+go(0);
+let sx=null;const hero=$('#hero');
+hero.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+hero.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(cur+(d<0?1:-1));sx=null});
+// parks
+const parks={
+  'Magic Kingdom':{d:'El parque más emblemático de Disney, con el Castillo de Cenicienta. Día 20 de julio.',mob:'img/parques/magic-kingdom-mobile.webp'},
+  'Animal Kingdom':{d:'Naturaleza, animales y aventuras en áreas temáticas. Día 15 de julio, más Disney Springs.'},
+  'EPCOT':{d:'Culturas, tecnología e innovación, con show de cierre. Día 21 de julio.',pc:'img/parques/epcot.webp',mob:'img/parques/epcot-mobile.webp'},
+  'Hollywood Studios':{d:'El mundo del cine y las grandes producciones, con show de cierre. Día 18 de julio.',pc:'img/parques/hollywood.webp',mob:'img/parques/hollywood-mobile.webp'},
+  'Islands of Adventure':{d:'Mundos temáticos inspirados en películas y personajes. Día 17 de julio, junto a Volcano Bay.',pc:'img/parques/adventure.webp',mob:'img/parques/adventure-mobile.webp'},
+  'Epic Universe':{d:'El parque nuevo de Universal, con mundos inmersivos. Día 19 de julio.',pc:'img/parques/epic.webp',mob:'img/parques/epic-mobile.webp'},
+  'Universal Studios':{d:'Atracciones y experiencias de cine. Día 16 de julio, con fiesta en The Wharf at Sunset Walk.',pc:'img/parques/universal.webp',mob:'img/parques/universal-mobile.webp'},
+  'SeaWorld':{d:'Vida marina, espectáculos y atracciones. Día 23 de julio.',pc:'img/parques/seaworld.webp',mob:'img/parques/seaworld-mobile.webp'},
+  'Busch Gardens':{d:'Montañas rusas y vida animal en Tampa, a hora y media de Orlando. Día 22 de julio.',pc:'img/parques/busch.webp',mob:'img/parques/busch-mobile.webp'}
+};
+const pb=$('#parks'),pi=$('#parkinfo');
+Object.keys(parks).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{$$('button',pb).forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=parks[k],pic=p.pc||p.mob?`<div class="park-media${!p.pc?' is-portrait':''}"><picture>${p.mob?`<source media="(max-width: 759px)" srcset="${p.mob}">`:''}<img src="${p.pc||p.mob}" alt="${k}" loading="lazy"></picture></div>`:'';pi.innerHTML=`<div class="park-card anim${pic?' has-pic':''}">${pic}<div class="park-copy"><h3>${k}</h3><p>${p.d}</p></div></div>`};pb.append(b);if(!i)b.click()});
+// itinerary
+const days=[[13,'Mar','Corrientes','¡Comienza la aventura!','Encuentro en el Shopping Centenario de Corrientes y salida en bus a Asunción, donde empieza el viaje internacional.',''],
+[14,'Mié','Asunción · Panamá · Orlando','Bienvenidos a Orlando','Conexión en Panamá y llegada a Orlando. Paramos en Walmart para compras y vamos al hotel.','Cena: Golden Corral'],
+[15,'Jue','Orlando','Animal Kingdom y Disney Springs','Día en Disney\'s Animal Kingdom y, más tarde, tiendas y ambiente en Disney Springs.','Cena: Golden Corral'],
+[16,'Vie','Orlando','Universal Studios y noche de fiesta','Atracciones en Universal Studios y fiesta en The Wharf at Sunset Walk.',''],
+[17,'Sáb','Orlando','Volcano Bay e Islands of Adventure','Una jornada completa en los parques de Universal.','Cena: Hard Rock Cafe'],
+[18,'Dom','Orlando','Hollywood Studios y show de cierre','Un día de cine en Disney\'s Hollywood Studios, con show de cierre por la noche.',''],
+[19,'Lun','Orlando','Epic Universe','Un nuevo mundo de aventuras con sus espacios temáticos y atracciones.','Cena: Golden Corral'],
+[20,'Mar','Orlando','Magic Kingdom','Toda la magia de Disney en uno de los parques más emblemáticos del mundo.',''],
+[21,'Mié','Orlando','EPCOT y show de cierre','Cultura, tecnología y entretenimiento, y el show de cierre del parque.',''],
+[22,'Jue','Orlando','Busch Gardens','Un día de emociones y aventura en Tampa.','Cena: Golden Corral'],
+[23,'Vie','Orlando','SeaWorld','Atracciones y experiencias del mundo marino.','Cena: Golden Corral'],
+[24,'Sáb','Orlando','Día de compras','Jornada en Orlando International Premium Outlets.','Cena: Golden Corral'],
+[25,'Dom','Orlando · Miami','¡Nos vamos a Miami!','Viajamos a Miami con parada para almorzar en Fort Pierce. Llegamos, nos instalamos y descansamos.','Almuerzo en Fort Pierce'],
+[26,'Lun','Miami','Playa y Sawgrass Mills','Mañana libre de playa y tarde en Sawgrass Mills.',''],
+[27,'Mar','Miami','Brickell, Bayside y fiesta de despedida','Mañana de playa, paseo por Brickell Center y Bayside Marketplace, y fiesta de despedida a bordo de un barco.','Cena: Black Market'],
+[28,'Mié','Miami · Panamá','Regreso a casa','Desayuno, tiempo libre y traslado al aeropuerto. Conexión en Panamá.',''],
+[29,'Jue','Asunción · Corrientes','Hasta la próxima aventura','Llegada a Asunción y traslado en bus a Corrientes. Fin del viaje en el Shopping Centenario.','']];
+const tl=$('#tl');
+days.forEach((d,i)=>{const e=document.createElement('div');e.className='day';
+e.innerHTML=`<button aria-expanded="false"><span class="d">${d[0]}<small>${d[1]}</small></span><span class="t">${d[3]}<small>${d[2]}</small></span><span class="chev">▾</span></button><div class="body"><div><p>${d[4]}</p>${d[5]?'<em>'+d[5]+'</em>':''}</div></div>`;
+const b=$('button',e);b.onclick=()=>{const o=e.classList.toggle('open');b.setAttribute('aria-expanded',o)};tl.append(e)});
+// packing
+const items=['2 pares de zapatillas','Ojotas o Crocs','Pijama','9 pares de medias','6 bermudas o shorts','12 remeras','2 trajes de baño','Toalla de microfibra','2 jeans','Poncho de lluvia','Anteojos de sol','Gorra','Protector solar FPS 30+','Shampoo y enjuague','Jabón y artículos de higiene'];
+$('#pack').innerHTML=items.map(t=>`<label><input type="checkbox"><span>${t}</span></label>`).join('');
+// nav
+const nav=$('#nav'),bg=$('.burger'),ls=$$('.links a');
+function setMenu(o){nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')}
+ls.forEach((a,i)=>{a.style.setProperty('--i',i);a.addEventListener('click',()=>setMenu(false))});
+bg.onclick=()=>setMenu(!nav.classList.contains('open'));
+document.addEventListener('pointerdown',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+const secs=ls.map(a=>document.getElementById(a.hash.slice(1)));
+addEventListener('scroll',()=>{let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});ls.forEach((a,i)=>a.classList.toggle('act',i===k))},{passive:true});
+$('#yr').textContent=new Date().getFullYear();
+// reels + contacto
+const vio=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.4});
+const reels=$$('.reel');
+const setSound=(target,on)=>reels.forEach(r=>{const v=$('video',r),b=$('.sound-btn',r),l=$('.sound-label',b),act=on&&r===target;v.muted=!act;if(act)v.play().catch(()=>{});b.setAttribute('aria-pressed',String(act));b.setAttribute('aria-label',act?'Silenciar sonido':'Activar sonido');l.textContent=act?'Sonido activo':'Activar sonido'});
+reels.forEach(r=>{const v=$('video',r);v.muted=true;vio.observe(v);const b=document.createElement('button');b.type='button';b.className='sound-btn';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Activar sonido');b.innerHTML='<svg class="sp-off" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="sp-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sound-label">Activar sonido</span>';b.onclick=()=>setSound(r,v.muted);r.append(b)});
+const sel=$('#cform select[name="consulta"]');
+if(sel){
+  sel.hidden=true;
+  const w=document.createElement('div');w.className='cselect';
+  const btn=document.createElement('button');btn.type='button';btn.className='cs-btn';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');
+  const lbl=document.createElement('span');lbl.textContent=sel.value;
+  const ch=document.createElement('span');ch.className='cs-chev';ch.setAttribute('aria-hidden','true');ch.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  btn.append(lbl,ch);
+  const ul=document.createElement('ul');ul.className='cs-menu';ul.setAttribute('role','listbox');
+  const setOpen=o=>{w.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o))};
+  [...sel.options].forEach((o,idx)=>{
+    const li=document.createElement('li');li.className='cs-opt';li.setAttribute('role','option');li.textContent=o.textContent;li.setAttribute('aria-selected',String(idx===sel.selectedIndex));
+    li.onclick=()=>{sel.selectedIndex=idx;lbl.textContent=o.textContent;$$('.cs-opt',ul).forEach((x,j)=>x.setAttribute('aria-selected',String(j===idx)));setOpen(false)};
+    ul.append(li);
+  });
+  btn.onclick=e=>{e.stopPropagation();setOpen(!w.classList.contains('open'))};
+  document.addEventListener('pointerdown',e=>{if(!w.contains(e.target))setOpen(false)});
+  addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+  w.append(btn,ul);sel.after(w);
+}
+const WA='5493794777722'; // número con código de país, ej. 5493794000000. Vacío = WhatsApp deja elegir el contacto
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),g=k=>(f.get(k)||'').toString().trim();
+const L=['Hola Quo Vadis! Quiero información sobre Disney Clásico 2027 (13 al 29 de julio).','','Nombre y apellido: '+g('nombre')+' '+g('apellido'),'Teléfono: '+g('telefono')];
+if(g('edad'))L.push('Edad de la viajera: '+g('edad'));if(g('localidad'))L.push('Localidad: '+g('localidad'));L.push('Consulta: '+g('consulta'));if(g('mensaje'))L.push('Mensaje: '+g('mensaje'));
+const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()});
+// count-up + confetti
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+function confetti(el){const r=el.getBoundingClientRect();for(let i=0;i<30;i++){const c=document.createElement('i');c.className='cf';c.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+Math.min(r.height/2,220))+'px;background:'+COL[i%4]+';--x:'+(Math.random()-.5)*600+'px;--y:'+(-120-Math.random()*260)+'px;--r:'+Math.random()*720+'deg';document.body.append(c);setTimeout(()=>c.remove(),1700)}}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function count(el,delay){const t=el.textContent,v=+t.replace(/\D/g,''),pre=t.replace(/[\d.]+$/,'');if(still)return;el.textContent=pre+'0';setTimeout(()=>{const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1800),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(Math.round(v*e));if(p<1)requestAnimationFrame(f)})(t0)},delay)}
+const nums=[...$$('.facts b'),...$$('.price b')];
+nums.forEach(b=>{const t=b.textContent;if(!still)b.textContent=t.replace(/[\d.]+$/,'')+'0';b.dataset.t=t});
+const io2=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io2.unobserve(x.target);const g=x.target;if(g.classList.contains('price')){setTimeout(()=>{const r=g.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.25)confetti(g)},650)}$$('b',g).forEach((b,i)=>{b.textContent=b.dataset.t;count(b,i*220)})}),{threshold:.35});
+$$('.facts,.price').forEach(g=>io2.observe(g));
+$$('.facts').forEach(g=>io2.observe(g));
+// scroll motion
+const dv=$$('.div'),bar=$('.bar'),rider=$('.rider');
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+$$('.reveal').forEach(r=>io.observe(r));
+function tick(){const vh=innerHeight;
+dv.forEach(d=>{const r=d.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));const s=$('svg',d);s.style.transform=`translateX(${p*(d.clientWidth-s.clientWidth)}px)`+(d.classList.contains('road')?'':` translateY(${Math.sin(p*6.3)*-10}px) rotate(${Math.cos(p*6.3)*-5}deg)`)});
+const r=tl.getBoundingClientRect(),h=Math.min(r.height,Math.max(0,vh*.55-r.top));bar.style.height=h+'px';rider.style.top=Math.max(0,h-22)+'px'}
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});addEventListener('resize',tick);tick();
+
+// intro ventanillas
+const CASTLE_IMG=''; // foto propia del castillo (URL o data URI). Vacío = ilustración
+(function(){const it=document.getElementById('intro');if(!it)return;const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function done(){if(it.dataset.done)return;it.dataset.done=1;root.classList.add('hero-go');root.classList.remove('intro-on');go(0);requestAnimationFrame(()=>it.classList.add('end'));setTimeout(()=>it.remove(),900)}
+if(reduce){it.remove();root.classList.remove('intro-on');return}
+if(CASTLE_IMG)$$('.cimg',it).forEach(e=>e.style.backgroundImage='url("'+CASTLE_IMG+'")');
+const cab=$('#cabin'),T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
+const move=e=>{if(it.classList.contains('zoom'))return;cab.style.setProperty('--tx',((e.clientX/innerWidth-.5)*-12)+'px');cab.style.setProperty('--ty',((e.clientY/innerHeight-.5)*-8)+'px')};
+addEventListener('pointermove',move);
+const first=(innerWidth<=700&&HERO_MOBILE[0])||HERO_IMGS[0];
+const pre=Promise.race([new Promise(r=>{if(!first)return r();const im=new Image();im.src=first;(im.decode?im.decode():Promise.reject()).then(r,r)}),new Promise(r=>setTimeout(r,2500))]);
+pre.then(()=>{
+at(150,()=>it.classList.add('open'));
+at(950,()=>{cab.style.setProperty('--tx','0px');cab.style.setProperty('--ty','0px');cab.style.setProperty('--s',innerWidth<700?2.6:3.2);it.classList.add('zoom','reveal')});
+at(1750,()=>it.classList.add('title'));at(2400,()=>root.classList.add('hero-go'));
+at(3100,()=>{removeEventListener('pointermove',move);done()});});
+$('.iskip',it).onclick=()=>{T.forEach(clearTimeout);done()};
+})();
+// pasaje + cuenta regresiva
+(function(){const n=$('#cdn');if(!n)return;const a=$('#cd1'),b=$('#cd2'),m=$('#cdmsg'),T=new Date(2027,6,13);let last=null;
+const days=()=>{const t=new Date();return Math.round((T-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5)};
+function render(anim){const d=days();if(d===last)return;last=d;
+if(d>0){a.textContent=d===1?'FALTA':'FALTAN';b.textContent=d===1?'DÍA PARA DESPEGAR':'DÍAS PARA DESPEGAR';n.hidden=false;m.setAttribute('aria-label',a.textContent+' '+d+' '+b.textContent);
+if(anim&&!still){const t0=performance.now();(function f(x){const p=Math.min(1,(x-t0)/1600);n.textContent=Math.round(d*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}else n.textContent=d}
+else{a.textContent='';n.hidden=true;b.textContent=d===0?'¡HOY COMIENZA LA AVENTURA!':'¡LA AVENTURA YA COMENZÓ!';m.removeAttribute('aria-label')}}
+render(false);
+const o=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){o.disconnect();if(days()>0){last=null;render(true)}}}),{threshold:.4});o.observe($('#bp'));
+setInterval(()=>render(false),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render(false)});
+})();
+
+/* Mickey & Minnie al pasar por cada seccion */
+(function(){
+const face='<circle cx="24" cy="26" r="22" fill="#111"/><circle cx="96" cy="26" r="22" fill="#111"/><circle cx="60" cy="72" r="42" fill="#111"/><path d="M60 50c-8-10-30-6-30 14 0 22 18 40 30 40s30-18 30-40c0-20-22-24-30-14z" fill="#f6c9a0"/><ellipse cx="48" cy="62" rx="8" ry="12" fill="#fff"/><ellipse cx="72" cy="62" rx="8" ry="12" fill="#fff"/><circle class="pup" cx="50" cy="64" r="4" fill="#111"/><circle class="pup" cx="70" cy="64" r="4" fill="#111"/><ellipse cx="60" cy="80" rx="8" ry="6" fill="#111"/><path d="M42 90q18 16 36 0" stroke="#111" stroke-width="3" fill="#7a1010" stroke-linecap="round"/>';
+const bow='<g class="bow"><path d="M60 22L36 8v28z M60 22l24-14v28z" fill="#e41e2b"/><circle cx="60" cy="22" r="7" fill="#c41420"/><circle cx="46" cy="22" r="2" fill="#fff"/><circle cx="74" cy="22" r="2" fill="#fff"/></g>';
+const hand='<svg class="hand" viewBox="0 0 40 40"><circle cx="20" cy="22" r="14" fill="#fff" stroke="#111" stroke-width="3"/></svg>';
+const PERSONAJES=['mickey','minnie','donald','daisy','goofy','pluto','stitch'];const EXT='webp';const DIRS=['img/personajes/','img/'];
+const mkImg=(name,side)=>new Promise(ok=>{const im=new Image();im.alt='';im.decoding='async';im.loading='lazy';let k=0;im.src=DIRS[0]+name+'.'+EXT;im.onload=()=>{const d=document.createElement('div');d.className='toon pic '+side+' a'+(PERSONAJES.indexOf(name)%3);d.setAttribute('aria-hidden','true');d.appendChild(im);ok(d)};im.onerror=()=>{if(++k<DIRS.length)im.src=DIRS[k]+name+'.'+EXT;else ok(null)}});
+const mk=(minnie,side)=>{const d=document.createElement('div');d.className='toon '+side;d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 120 120"><g class="mm">'+face+(minnie?bow:'')+'</g></svg>'+hand;return d};
+const tio=new IntersectionObserver(es=>es.forEach(x=>{const t=x.target.querySelector(':scope>.toon');if(t)t.classList.toggle('show',x.isIntersecting)}),{threshold:.25});
+let n=0;
+const hosts=[];
+document.querySelectorAll('section').forEach(s=>{
+ if(s.id==='pasaje')return;
+ const host=s.classList.contains('band')?s.querySelector(':scope>.in'):s;if(host)hosts.push(host);
+});
+hosts.forEach((host,i)=>{
+ const side=i%2?'l':'r',name=PERSONAJES[i%PERSONAJES.length];
+ mkImg(name,side).then(el=>{
+  if(!el){if(name==='mickey'||name==='minnie')el=mk(name==='minnie',side);else return}
+  host.classList.add('hasToon');host.insertBefore(el,host.firstChild);tio.observe(host);
+ });
+});
+})();
+
+/* rendimiento: pausar el carrusel del hero cuando no se ve */
+(function(){const h=document.getElementById('hero');if(!h||!('IntersectionObserver' in window))return;
+new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){clearInterval(timer);timer=setInterval(()=>go(cur+1),6000)}else clearInterval(timer)}),{threshold:0}).observe(h)})();
+/* parallax suave en las fotos del hero (solo PC, sin "reducir movimiento") */
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||innerWidth<=700)return;
+const h=document.getElementById('hero');if(!h)return;let raf=0,vis=true;
+new IntersectionObserver(es=>es.forEach(x=>vis=x.isIntersecting)).observe(h);
+addEventListener('scroll',()=>{if(raf||!vis)return;raf=requestAnimationFrame(()=>{raf=0;const y=Math.min(scrollY,innerHeight);h.style.setProperty('--py',(y*.18).toFixed(1)+'px')})},{passive:true});
+})();
