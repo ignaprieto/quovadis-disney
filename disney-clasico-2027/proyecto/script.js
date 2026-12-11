@@ -154,9 +154,9 @@ const face='<circle cx="24" cy="26" r="22" fill="#111"/><circle cx="96" cy="26" 
 const bow='<g class="bow"><path d="M60 22L36 8v28z M60 22l24-14v28z" fill="#e41e2b"/><circle cx="60" cy="22" r="7" fill="#c41420"/><circle cx="46" cy="22" r="2" fill="#fff"/><circle cx="74" cy="22" r="2" fill="#fff"/></g>';
 const hand='<svg class="hand" viewBox="0 0 40 40"><circle cx="20" cy="22" r="14" fill="#fff" stroke="#111" stroke-width="3"/></svg>';
 const PERSONAJES=['mickey','minnie','donald','daisy','goofy','pluto','stitch'];const EXT='webp';const DIRS=['img/personajes/','img/'];
-const mkImg=(name,side)=>new Promise(ok=>{const im=new Image();im.alt='';im.decoding='async';im.loading='lazy';let k=0;im.src=DIRS[0]+name+'.'+EXT;im.onload=()=>{const d=document.createElement('div');d.className='toon pic '+side+' a'+(PERSONAJES.indexOf(name)%3);d.setAttribute('aria-hidden','true');d.appendChild(im);ok(d)};im.onerror=()=>{if(++k<DIRS.length)im.src=DIRS[k]+name+'.'+EXT;else ok(null)}});
+const mkImg=(name,side)=>new Promise(ok=>{const im=new Image();im.alt='';im.decoding='async';let k=0;im.src=DIRS[0]+name+'.'+EXT;im.onload=()=>{const d=document.createElement('div');d.className='toon pic '+side+' a'+(PERSONAJES.indexOf(name)%3);d.setAttribute('aria-hidden','true');d.appendChild(im);ok(d)};im.onerror=()=>{if(++k<DIRS.length)im.src=DIRS[k]+name+'.'+EXT;else ok(null)}});
 const mk=(minnie,side)=>{const d=document.createElement('div');d.className='toon '+side;d.setAttribute('aria-hidden','true');d.innerHTML='<svg viewBox="0 0 120 120"><g class="mm">'+face+(minnie?bow:'')+'</g></svg>'+hand;return d};
-const tio=new IntersectionObserver(es=>es.forEach(x=>{const t=x.target.querySelector(':scope>.toon');if(t)t.classList.toggle('show',x.isIntersecting)}),{threshold:.25});
+const tio=new IntersectionObserver(es=>es.forEach(x=>{const t=x.target.querySelector(':scope>.toon');if(t)t.classList.toggle('show',x.isIntersecting)}),{threshold:.05});
 let n=0;
 const hosts=[];
 document.querySelectorAll('section').forEach(s=>{
