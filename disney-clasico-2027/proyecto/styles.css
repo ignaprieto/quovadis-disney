@@ -231,10 +231,10 @@ nav .links a::after{display:none}nav .links a.act{color:var(--red)}}
 .form button[type="submit"] svg{width:22px;height:22px}
 .reel.reveal{transition:opacity .9s,transform .8s cubic-bezier(.2,.8,.2,1)}
 @media(max-width:759px){
-.copy{bottom:calc(8.8rem + var(--sab))}
+.copy{bottom:8.8rem}
 .copy h1{font-size:clamp(2rem,8.6vw,3rem);margin:.5rem 0 .3rem}
 .copy p{font-size:.98rem}
-.herobtns{left:1rem;right:1rem;flex-wrap:nowrap;gap:.4rem;bottom:calc(3.4rem + var(--sab))}
+.herobtns{left:1rem;right:1rem;flex-wrap:nowrap;gap:.4rem;bottom:3.6rem}
 .herobtns>*{flex:1;text-align:center;padding:.65rem .3rem!important;font-size:.88rem!important;white-space:nowrap}
 .dots{left:1rem}
 .reels{flex-direction:column;overflow:visible;scroll-snap-type:none;margin:0;padding:1.5rem 0 .5rem;gap:1.8rem}
