@@ -133,7 +133,7 @@ const pre=Promise.race([new Promise(r=>{if(!first)return r();const im=new Image(
 pre.then(()=>{
 at(150,()=>it.classList.add('open'));
 at(950,()=>{cab.style.setProperty('--tx','0px');cab.style.setProperty('--ty','0px');cab.style.setProperty('--s',innerWidth<700?2.6:3.2);it.classList.add('zoom','reveal')});
-at(1750,()=>it.classList.add('title'));at(2400,()=>{root.classList.add('hero-go');go(0)});
+at(1750,()=>it.classList.add('title'));at(2150,()=>{root.classList.add('hero-go');go(0)});
 at(3100,()=>{removeEventListener('pointermove',move);done()});});
 $('.iskip',it).onclick=()=>{T.forEach(clearTimeout);done()};
 })();
