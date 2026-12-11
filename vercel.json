@@ -1,5 +1,5 @@
 {
-  "buildCommand": "echo static",
+  "buildCommand": "node scripts/build.mjs",
   "outputDirectory": "disney-clasico-2027/proyecto",
   "headers": [
     {
