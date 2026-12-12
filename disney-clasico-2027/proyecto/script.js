@@ -232,6 +232,24 @@ const faqs=[
 ];
 faqs.forEach(([q,a])=>{const it=document.createElement('div');it.className='faq-item';it.innerHTML=`<button type="button" class="faq-q" aria-expanded="false"><span>${q}</span><span class="faq-chev" aria-hidden="true">▾</span></button><div class="faq-a"><div><p>${a}</p></div></div>`;const btn=$('.faq-q',it);btn.onclick=()=>{const o=it.classList.toggle('open');btn.setAttribute('aria-expanded',String(o))};list.append(it)});
 })();
+/* shopping brands marquee */
+(function(){const tr=$('#shop-track');if(!tr)return;
+const brands=[
+  ['Walmart','Orlando','<svg viewBox="0 0 130 28"><text x="0" y="21" font-family="DM Sans,sans-serif" font-weight="800" font-size="18" fill="currentColor">Walmart</text><g transform="translate(88,14)" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"><line x1="0" y1="-9" x2="0" y2="-4"/><line x1="0" y1="4" x2="0" y2="9"/><line x1="-8" y1="-4.5" x2="-3.5" y2="-2"/><line x1="3.5" y1="2" x2="8" y2="4.5"/><line x1="8" y1="-4.5" x2="3.5" y2="-2"/><line x1="-3.5" y1="2" x2="-8" y2="4.5"/></g></svg>'],
+  ['Disney Springs','Paseo & Tiendas','<svg viewBox="0 0 148 28"><text x="74" y="20" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="16" fill="var(--shop-accent)">Disney Springs</text></svg>'],
+  ['Premium Outlets','Orlando','<svg viewBox="0 0 156 28"><text x="78" y="20" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="14" letter-spacing="1.2" fill="currentColor">PREMIUM OUTLETS</text></svg>'],
+  ['Sawgrass Mills','Miami','<svg viewBox="0 0 145 28"><text x="72" y="20" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="16" fill="var(--red)">Sawgrass Mills</text></svg>'],
+  ['Brickell City Centre','Miami','<svg viewBox="0 0 148 28"><text x="74" y="20" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" letter-spacing="1.4" fill="currentColor">BRICKELL</text></svg>'],
+  ['Nike','Deportes','<svg viewBox="0 0 90 28"><path d="M16 19c14 5 38-3 58-12-17 11-40 20-56 17-7-1-10-8-4-15-2 5 0 9 2 10z" fill="currentColor"/></svg>'],
+  ['Apple','Tecnología','<svg viewBox="0 0 90 28"><path d="M48 8c1.3-1.6 2.2-3.7 1.9-5.8-1.9.1-4.1 1.3-5.4 2.8-1.2 1.4-2.2 3.5-1.9 5.6 2.1.2 4.2-1 5.4-2.6zm4.5 5.4c-2.5.1-4.6 1.4-5.8 1.4-1.2 0-3.1-1.3-5.1-1.3-2.6 0-5 1.5-6.4 3.9-2.7 4.7-.7 11.7 1.9 15.5 1.3 1.9 2.8 4 4.9 3.9 2-.1 2.7-1.3 5.1-1.3 2.4 0 3 1.3 5.1 1.2 2.1 0 3.5-1.9 4.8-3.8 1.5-2.2 2.1-4.3 2.1-4.4-.1 0-4.1-1.6-4.1-6.2 0-3.9 3.2-5.8 3.3-5.9-1.8-2.7-4.6-3-5.8-3z" transform="translate(0,2) scale(.72)" fill="currentColor"/></svg>'],
+  ['Sephora','Beauty','<svg viewBox="0 0 120 28"><text x="60" y="20" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="16" letter-spacing="3" fill="currentColor">SEPHORA</text></svg>'],
+  ['Adidas','Deportes','<svg viewBox="0 0 90 28"><g fill="currentColor"><polygon points="24,22 29,22 24,14 19,16"/><polygon points="34,22 39,22 31,9 26,11"/><polygon points="44,22 49,22 38,4 33,6"/><text x="54" y="22" font-family="DM Sans,sans-serif" font-weight="800" font-size="13">adidas</text></g></svg>'],
+  ['Zara','Moda','<svg viewBox="0 0 96 28"><text x="48" y="21" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="20" letter-spacing="2" fill="currentColor">ZARA</text></svg>'],
+  ['LEGO','Disney Springs','<svg viewBox="0 0 96 28"><rect x="16" y="3" width="64" height="22" rx="4" fill="#e41e2b"/><text x="48" y="19" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="15" fill="#fff">LEGO</text></svg>']
+];
+const mk=(clone)=>brands.map(([name,sub,svg])=>`<div class="shop-card"${clone?' aria-hidden="true"':''}><div class="shop-logo" aria-label="${name}">${svg}</div><span class="shop-sub">${sub}</span></div>`).join('');
+tr.innerHTML=mk(false)+mk(true);
+})();
 /* boton flotante de consulta */
 (function(){const wa=$('#wa-float'),h=$('#hero'),c=$('#contacto'),f=$('#footer-contacto');if(!wa||!h||!('IntersectionObserver' in window))return;
 let heroOn=true,endOn=false;
