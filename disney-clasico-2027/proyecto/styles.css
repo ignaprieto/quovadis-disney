@@ -489,7 +489,8 @@ html{scroll-padding-top:calc(var(--sat) + 64px)}
 :root[data-theme="dark"] .day-tag{color:#d5daff}
 
 /* price kicker & milestone stagger */
-.price-kicker{display:inline-block;opacity:1!important;background:var(--red);color:#fff;font-size:.82rem;font-weight:700;padding:.28rem .85rem;border-radius:99px;margin-bottom:.75rem;letter-spacing:.03em}
+.price-kicker{display:table;opacity:1!important;background:var(--red);color:#fff;font-size:.82rem;font-weight:700;padding:.28rem .85rem;border-radius:99px;margin:0 auto .85rem;letter-spacing:.03em}
+.price>span:not(.price-kicker){display:block;margin-bottom:.35rem}
 #precio .steps div{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}
 #precio.in .steps div{opacity:1;transform:none}
 #precio.in .steps div:nth-child(1){transition-delay:.08s}
