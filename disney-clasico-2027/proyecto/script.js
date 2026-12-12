@@ -127,7 +127,7 @@ if(shareBtn){
 const WA='5493794777722'; // número con código de país, ej. 5493794000000. Vacío = WhatsApp deja elegir el contacto
 $('#cform').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),g=k=>(f.get(k)||'').toString().trim();
 const L=['Hola Quo Vadis! Quiero información sobre Disney Clásico 2027 (13 al 29 de julio).','','Nombre y apellido: '+g('nombre')+' '+g('apellido'),'Teléfono: '+g('telefono')];
-if(g('edad'))L.push('Edad de la viajera: '+g('edad'));if(g('localidad'))L.push('Localidad: '+g('localidad'));L.push('Consulta: '+g('consulta'));if(g('mensaje'))L.push('Mensaje: '+g('mensaje'));
+if(g('localidad'))L.push('Localidad: '+g('localidad'));L.push('Consulta: '+g('consulta'));if(g('mensaje'))L.push('Mensaje: '+g('mensaje'));
 const a=document.createElement('a');a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n'));a.target='_blank';a.rel='noopener';document.body.append(a);a.click();a.remove()});
 // count-up + confetti
 const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
