@@ -124,15 +124,14 @@ const nums=[...$$('.facts b'),...$$('.price b')];
 nums.forEach(b=>{const t=b.textContent;if(!still)b.textContent=t.replace(/[\d.]+$/,'')+'0';b.dataset.t=t});
 const io2=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io2.unobserve(x.target);const g=x.target;if(g.classList.contains('price')){setTimeout(()=>{const r=g.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.25)confetti(g)},450)}$$('b',g).forEach((b,i)=>{b.textContent=b.dataset.t;count(b,i*60)})}),{threshold:.15});
 $$('.facts,.price').forEach(g=>io2.observe(g));
-// scroll motion + route map
-const dv=$$('.div'),bar=$('.bar'),rider=$('.rider'),rmProg=$('#rm-prog'),rmStops=$$('.rm-stop'),rmWrap=$('#route-map');
-const rmLen=rmProg&&rmProg.getTotalLength?rmProg.getTotalLength():0;
-if(rmProg&&rmLen){rmProg.style.strokeDasharray=rmLen;rmProg.style.strokeDashoffset=rmLen}
+// scroll motion + route map (desktop horizontal & mobile vertical)
+const dv=$$('.div'),bar=$('.bar'),rider=$('.rider'),rmWrap=$('#route-map');
+const rmItems=rmWrap?$$('svg',rmWrap).map(svg=>{const p=$('.rm-prog',svg),len=p&&p.getTotalLength?p.getTotalLength():0;if(p&&len){p.style.strokeDasharray=len;p.style.strokeDashoffset=len}return{svg,p,len,stops:$$('.rm-stop',svg)}}):[];
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 $$('.reveal').forEach(r=>io.observe(r));
 function tick(){const vh=innerHeight;
 dv.forEach(d=>{const r=d.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));const s=$('svg',d);s.style.transform=`translateX(${p*(d.clientWidth-s.clientWidth)}px)`+(d.classList.contains('road')?'':` translateY(${Math.sin(p*6.3)*-10}px) rotate(${Math.cos(p*6.3)*-5}deg)`)});
-if(rmWrap&&rmProg&&rmLen){const rr=rmWrap.getBoundingClientRect(),rp=Math.min(1,Math.max(0,(vh*.82-rr.top)/(vh*.55)));rmProg.style.strokeDashoffset=(rmLen*(1-rp)).toFixed(1);rmStops.forEach(st=>st.classList.toggle('on',rp>=+(st.dataset.at||0)))}
+if(rmWrap&&rmItems.length){const rr=rmWrap.getBoundingClientRect(),span=Math.max(rr.height*.92,vh*.45),rp=Math.min(1,Math.max(0,(vh*.76-rr.top)/span));rmItems.forEach(({p,len,stops})=>{if(p&&len)p.style.strokeDashoffset=(len*(1-rp)).toFixed(1);stops.forEach(st=>st.classList.toggle('on',rp>=+(st.dataset.at||0)))})}
 const r=tl.getBoundingClientRect(),h=Math.min(r.height,Math.max(0,vh*.55-r.top));bar.style.height=h+'px';rider.style.top=Math.max(0,h-22)+'px'}
 let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});addEventListener('resize',tick);tick();
 
