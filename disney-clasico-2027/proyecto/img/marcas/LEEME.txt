@@ -1,0 +1,13 @@
+Colocá acá los logos de las marcas/paseos (preferentemente .webp o .png con fondo transparente) con estos nombres, o ajustá la lista `brands` en script.js:
+
+- walmart.webp
+- disney-springs.webp
+- premium-outlets.webp
+- sawgrass-mills.webp
+- brickell.webp
+- nike.webp
+- apple.webp
+- sephora.webp
+- adidas.webp
+- zara.webp
+- lego.webp
