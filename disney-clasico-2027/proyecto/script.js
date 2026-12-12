@@ -91,6 +91,7 @@ const reels=$$('.reel');
 const setSound=(target,on)=>reels.forEach(r=>{const v=$('video',r),b=$('.sound-btn',r),l=$('.sound-label',b),act=on&&r===target;v.muted=!act;if(act)v.play().catch(()=>{});b.setAttribute('aria-pressed',String(act));b.setAttribute('aria-label',act?'Silenciar sonido':'Activar sonido');l.textContent=act?'Sonido activo':'Activar sonido'});
 reels.forEach(r=>{const v=$('video',r);v.muted=true;vio.observe(v);const b=document.createElement('button');b.type='button';b.className='sound-btn';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Activar sonido');b.innerHTML='<svg class="sp-off" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="sp-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="sound-label">Activar sonido</span>';b.onclick=()=>setSound(r,v.muted);r.append(b)});
 const sel=$('#cform select[name="consulta"]');
+let setConsulta=()=>{};
 if(sel){
   sel.hidden=true;
   const w=document.createElement('div');w.className='cselect';
@@ -100,15 +101,28 @@ if(sel){
   btn.append(lbl,ch);
   const ul=document.createElement('ul');ul.className='cs-menu';ul.setAttribute('role','listbox');
   const setOpen=o=>{w.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o))};
+  setConsulta=val=>{const idx=[...sel.options].findIndex(o=>o.textContent===val||o.value===val);if(idx<0)return;sel.selectedIndex=idx;lbl.textContent=sel.options[idx].textContent;$$('.cs-opt',ul).forEach((x,j)=>x.setAttribute('aria-selected',String(j===idx)))};
   [...sel.options].forEach((o,idx)=>{
     const li=document.createElement('li');li.className='cs-opt';li.setAttribute('role','option');li.textContent=o.textContent;li.setAttribute('aria-selected',String(idx===sel.selectedIndex));
-    li.onclick=()=>{sel.selectedIndex=idx;lbl.textContent=o.textContent;$$('.cs-opt',ul).forEach((x,j)=>x.setAttribute('aria-selected',String(j===idx)));setOpen(false)};
+    li.onclick=()=>{setConsulta(o.textContent);setOpen(false)};
     ul.append(li);
   });
   btn.onclick=e=>{e.stopPropagation();setOpen(!w.classList.contains('open'))};
   document.addEventListener('pointerdown',e=>{if(!w.contains(e.target))setOpen(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
   w.append(btn,ul);sel.after(w);
+}
+const priceCta=$('#price-cta'),contactoSec=$('#contacto');
+if(priceCta&&contactoSec){
+  priceCta.addEventListener('click',e=>{e.preventDefault();setConsulta('Consultar el plan de pagos');contactoSec.scrollIntoView({behavior:'smooth'});const n=$('#cform input[name="nombre"]');if(n)setTimeout(()=>n.focus({preventScroll:true}),450)});
+}
+const shareBtn=$('#share-btn');
+if(shareBtn){
+  shareBtn.onclick=()=>{
+    const txt='Mirá este viaje grupal a Disney y Miami (13 al 29 de julio de 2027) con Quo Vadis · 17 días, 9 parques, USD 5.650: '+location.href.split('#')[0];
+    if(navigator.share){navigator.share({title:'Disney 2027 · Quo Vadis',text:'Mirá este viaje grupal a Disney y Miami (13 al 29 de julio de 2027) con Quo Vadis · USD 5.650',url:location.href.split('#')[0]}).catch(()=>{})}
+    else{open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}
+  };
 }
 const WA='5493794777722'; // número con código de país, ej. 5493794000000. Vacío = WhatsApp deja elegir el contacto
 $('#cform').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),g=k=>(f.get(k)||'').toString().trim();
@@ -126,12 +140,12 @@ const io2=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)retur
 $$('.facts,.price').forEach(g=>io2.observe(g));
 // scroll motion + route map (desktop horizontal & mobile vertical)
 const dv=$$('.div'),bar=$('.bar'),rider=$('.rider'),rmWrap=$('#route-map');
-const rmItems=rmWrap?$$('svg',rmWrap).map(svg=>{const p=$('.rm-prog',svg),len=p&&p.getTotalLength?p.getTotalLength():0;if(p&&len){p.style.strokeDasharray=len;p.style.strokeDashoffset=len}return{svg,p,len,stops:$$('.rm-stop',svg)}}):[];
+const rmItems=rmWrap?$$('svg',rmWrap).map(svg=>{const p=$('.rm-prog',svg),plane=$('.rm-plane',svg),len=p&&p.getTotalLength?p.getTotalLength():0;if(p&&len){p.style.strokeDasharray=len;p.style.strokeDashoffset=len}return{svg,p,plane,len,stops:$$('.rm-stop',svg)}}):[];
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 $$('.reveal').forEach(r=>io.observe(r));
 function tick(){const vh=innerHeight;
 dv.forEach(d=>{const r=d.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));const s=$('svg',d);s.style.transform=`translateX(${p*(d.clientWidth-s.clientWidth)}px)`+(d.classList.contains('road')?'':` translateY(${Math.sin(p*6.3)*-10}px) rotate(${Math.cos(p*6.3)*-5}deg)`)});
-if(rmWrap&&rmItems.length){const rr=rmWrap.getBoundingClientRect(),span=Math.max(rr.height*.92,vh*.45),rp=Math.min(1,Math.max(0,(vh*.76-rr.top)/span));rmItems.forEach(({p,len,stops})=>{if(p&&len)p.style.strokeDashoffset=(len*(1-rp)).toFixed(1);stops.forEach(st=>st.classList.toggle('on',rp>=+(st.dataset.at||0)))})}
+if(rmWrap&&rmItems.length){const rr=rmWrap.getBoundingClientRect(),span=Math.max(rr.height*.92,vh*.45),rp=Math.min(1,Math.max(0,(vh*.76-rr.top)/span));rmItems.forEach(({p,plane,len,stops})=>{if(p&&len){p.style.strokeDashoffset=(len*(1-rp)).toFixed(1);if(plane&&p.getPointAtLength){const d=len*rp,pt=p.getPointAtLength(d),pt2=p.getPointAtLength(d<len-2?d+2:Math.max(0,d-2)),ang=Math.atan2(d<len-2?pt2.y-pt.y:pt.y-pt2.y,d<len-2?pt2.x-pt.x:pt.x-pt2.x)*180/Math.PI;plane.setAttribute('transform',`translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)}) rotate(${ang.toFixed(1)})`)}}stops.forEach(st=>st.classList.toggle('on',rp>=+(st.dataset.at||0)))})}
 const r=tl.getBoundingClientRect(),h=Math.min(r.height,Math.max(0,vh*.55-r.top));bar.style.height=h+'px';rider.style.top=Math.max(0,h-22)+'px'}
 let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});addEventListener('resize',tick);tick();
 

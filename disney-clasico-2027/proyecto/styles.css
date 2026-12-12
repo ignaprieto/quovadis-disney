@@ -528,4 +528,23 @@ html{scroll-padding-top:calc(var(--sat) + 64px)}
 .wa-float svg{width:18px;height:18px;flex-shrink:0}
 .wa-float.show{opacity:1;transform:none;pointer-events:auto}
 .wa-float:active{transform:scale(.95)}
-@media (prefers-reduced-motion:reduce){.price.reveal .steps div{opacity:1;transform:none;transition:none}.wa-float{transition:none}}
+@media (prefers-reduced-motion:reduce){#precio .steps div{opacity:1;transform:none;transition:none}.wa-float{transition:none}}
+
+/* route plane, hotel cards & price actions */
+.rm-plane{color:var(--red);filter:drop-shadow(0 2px 4px rgba(20,26,92,.25));pointer-events:none}
+.hotels{margin-top:1.5rem;gap:1rem}
+.hotel-card{background:var(--card);border-radius:18px;padding:1.15rem 1.25rem;border:1.5px solid rgba(45,53,146,.16);box-shadow:0 8px 22px rgba(20,26,92,.06);display:flex;flex-direction:column;align-items:flex-start}
+.hotel-card h3{color:var(--blue);font-size:1.22rem;margin:.45rem 0 .25rem}
+.hotel-card .note{margin-top:0}
+.hotel-badge{font:700 .75rem "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--red);background:var(--blush);padding:.22rem .65rem;border-radius:99px}
+.hotel-map{margin-top:.85rem;display:inline-flex;align-items:center;gap:.35rem;font:700 .88rem "DM Sans",sans-serif;color:var(--blue);text-decoration:none;padding:.4rem .85rem;border-radius:99px;border:1.5px solid rgba(45,53,146,.28);transition:background-color .2s,color .2s,border-color .2s}
+.hotel-map:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.price-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.75rem;margin-top:1.6rem}
+.price-actions .btn{margin-top:0}
+.share-btn{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);border-radius:99px;padding:.82rem 1.4rem;font:700 .95rem "DM Sans",sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s,transform .15s}
+.share-btn:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.share-btn:active{transform:scale(.96)}
+.share-btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hotel-card{border-color:rgba(140,147,255,.28)}:root:not([data-theme="light"]) .hotel-card h3,:root:not([data-theme="light"]) .hotel-map{color:#fff;border-color:rgba(140,147,255,.4)}}
+:root[data-theme="dark"] .hotel-card{border-color:rgba(140,147,255,.28)}
+:root[data-theme="dark"] .hotel-card h3,:root[data-theme="dark"] .hotel-map{color:#fff;border-color:rgba(140,147,255,.4)}
