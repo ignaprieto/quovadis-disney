@@ -21,44 +21,60 @@ hero.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouch
 (function(){let lw=innerWidth;const lock=()=>{if(innerWidth<=760)hero.style.height=Math.max(560,innerHeight)+'px';else hero.style.height=''};lock();addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;lock()}});$$('a[href="#hero"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lock();if(typeof setMenu==='function')setMenu(false);scrollTo({top:0,behavior:'smooth'})}))})();
 // parks
 const parks={
-  'Magic Kingdom':{d:'El parque más emblemático de Disney, con el Castillo de Cenicienta. Día 20 de julio.',mob:'img/parques/magic-kingdom-mobile.webp'},
-  'Animal Kingdom':{d:'Naturaleza, animales y aventuras en áreas temáticas. Día 15 de julio, más Disney Springs.'},
-  'EPCOT':{d:'Culturas, tecnología e innovación, con show de cierre. Día 21 de julio.',pc:'img/parques/epcot.webp',mob:'img/parques/epcot-mobile.webp'},
-  'Hollywood Studios':{d:'El mundo del cine y las grandes producciones, con show de cierre. Día 18 de julio.',pc:'img/parques/hollywood.webp',mob:'img/parques/hollywood-mobile.webp'},
-  'Islands of Adventure':{d:'Mundos temáticos inspirados en películas y personajes. Día 17 de julio, junto a Volcano Bay.',pc:'img/parques/adventure.webp',mob:'img/parques/adventure-mobile.webp'},
-  'Epic Universe':{d:'El parque nuevo de Universal, con mundos inmersivos. Día 19 de julio.',pc:'img/parques/epic.webp',mob:'img/parques/epic-mobile.webp'},
-  'Universal Studios':{d:'Atracciones y experiencias de cine. Día 16 de julio, con fiesta en The Wharf at Sunset Walk.',pc:'img/parques/universal.webp',mob:'img/parques/universal-mobile.webp'},
-  'SeaWorld':{d:'Vida marina, espectáculos y atracciones. Día 23 de julio.',pc:'img/parques/seaworld.webp',mob:'img/parques/seaworld-mobile.webp'},
-  'Busch Gardens':{d:'Montañas rusas y vida animal en Tampa, a hora y media de Orlando. Día 22 de julio.',pc:'img/parques/busch.webp',mob:'img/parques/busch-mobile.webp'}
+  'Magic Kingdom':{day:'Día 20 de julio',d:'El parque más emblemático de Disney, con el Castillo de Cenicienta.',tags:['Castillo de Cenicienta','Desfiles y show nocturno','Fantasyland y Tomorrowland'],mob:'img/parques/magic-kingdom-mobile.webp'},
+  'Animal Kingdom':{day:'Día 15 de julio',d:'Naturaleza, animales y aventuras en áreas temáticas, más paseo por Disney Springs.',tags:['Pandora · Avatar','Kilimanjaro Safaris','Disney Springs']},
+  'EPCOT':{day:'Día 21 de julio',d:'Culturas, tecnología e innovación, con show de cierre.',tags:['World Showcase','Guardians of the Galaxy','Show nocturno de cierre'],pc:'img/parques/epcot.webp',mob:'img/parques/epcot-mobile.webp'},
+  'Hollywood Studios':{day:'Día 18 de julio',d:'El mundo del cine y las grandes producciones, con show de cierre.',tags:['Star Wars: Galaxy\'s Edge','Toy Story Land','Show de cierre'],pc:'img/parques/hollywood.webp',mob:'img/parques/hollywood-mobile.webp'},
+  'Islands of Adventure':{day:'Día 17 de julio',d:'Mundos temáticos inspirados en películas y personajes, junto a Volcano Bay.',tags:['Mundo de Harry Potter','Jurassic World VelociCoaster','Volcano Bay'],pc:'img/parques/adventure.webp',mob:'img/parques/adventure-mobile.webp'},
+  'Epic Universe':{day:'Día 19 de julio',d:'El parque nuevo de Universal, con mundos inmersivos.',tags:['Super Nintendo World','Celestial Park','Mundos inmersivos'],pc:'img/parques/epic.webp',mob:'img/parques/epic-mobile.webp'},
+  'Universal Studios':{day:'Día 16 de julio',d:'Atracciones y experiencias de cine, con fiesta en The Wharf at Sunset Walk.',tags:['Diagon Alley','Simuladores de cine','Fiesta en Sunset Walk'],pc:'img/parques/universal.webp',mob:'img/parques/universal-mobile.webp'},
+  'SeaWorld':{day:'Día 23 de julio',d:'Vida marina, espectáculos y atracciones.',tags:['Montañas rusas','Espectáculos marinos','Vida oceánica'],pc:'img/parques/seaworld.webp',mob:'img/parques/seaworld-mobile.webp'},
+  'Busch Gardens':{day:'Día 22 de julio',d:'Montañas rusas y vida animal en Tampa, a hora y media de Orlando.',tags:['Montañas rusas extremas','Safari y fauna','Excursión a Tampa'],pc:'img/parques/busch.webp',mob:'img/parques/busch-mobile.webp'}
 };
 const pb=$('#parks'),pi=$('#parkinfo');
-Object.keys(parks).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{$$('button',pb).forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=parks[k],pic=p.pc||p.mob?`<div class="park-media${!p.pc?' is-portrait':''}"><picture>${p.mob?`<source media="(max-width: 759px)" srcset="${p.mob}">`:''}<img src="${p.pc||p.mob}" alt="${k}" decoding="async"></picture></div>`:'';pi.innerHTML=`<div class="park-card anim${pic?' has-pic':''}">${pic}<div class="park-copy"><h3>${k}</h3><p>${p.d}</p></div></div>`};pb.append(b);if(!i)b.click()});
+Object.keys(parks).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{$$('button',pb).forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=parks[k],pic=p.pc||p.mob?`<div class="park-media${!p.pc?' is-portrait':''}"><picture>${p.mob?`<source media="(max-width: 759px)" srcset="${p.mob}">`:''}<img src="${p.pc||p.mob}" alt="${k}" decoding="async"></picture></div>`:'',tags=p.tags?`<div class="park-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:'';pi.innerHTML=`<div class="park-card anim${pic?' has-pic':''}">${pic}<div class="park-copy"><span class="park-day">${p.day}</span><h3>${k}</h3><p>${p.d}</p>${tags}</div></div>`};pb.append(b);if(!i)b.click()});
 (function(){const sec=$('#parques');if(!sec)return;const warm=()=>{const mob=innerWidth<=759;Object.values(parks).forEach(p=>{const u=mob?(p.mob||p.pc):(p.pc||p.mob);if(u){const im=new Image();im.decoding='async';im.src=u}})};if('IntersectionObserver' in window){const po=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){po.disconnect();warm()}},{rootMargin:'450px 0px'});po.observe(sec)}else warm()})();
 // itinerary
-const days=[[13,'Mar','Corrientes','¡Comienza la aventura!','Encuentro en el Shopping Centenario de Corrientes y salida en bus a Asunción, donde empieza el viaje internacional.',''],
-[14,'Mié','Asunción · Panamá · Orlando','Bienvenidos a Orlando','Conexión en Panamá y llegada a Orlando. Paramos en Walmart para compras y vamos al hotel.','Cena: Golden Corral'],
-[15,'Jue','Orlando','Animal Kingdom y Disney Springs','Día en Disney\'s Animal Kingdom y, más tarde, tiendas y ambiente en Disney Springs.','Cena: Golden Corral'],
-[16,'Vie','Orlando','Universal Studios y noche de fiesta','Atracciones en Universal Studios y fiesta en The Wharf at Sunset Walk.',''],
-[17,'Sáb','Orlando','Volcano Bay e Islands of Adventure','Una jornada completa en los parques de Universal.','Cena: Hard Rock Cafe'],
-[18,'Dom','Orlando','Hollywood Studios y show de cierre','Un día de cine en Disney\'s Hollywood Studios, con show de cierre por la noche.',''],
-[19,'Lun','Orlando','Epic Universe','Un nuevo mundo de aventuras con sus espacios temáticos y atracciones.','Cena: Golden Corral'],
-[20,'Mar','Orlando','Magic Kingdom','Toda la magia de Disney en uno de los parques más emblemáticos del mundo.',''],
-[21,'Mié','Orlando','EPCOT y show de cierre','Cultura, tecnología y entretenimiento, y el show de cierre del parque.',''],
-[22,'Jue','Orlando','Busch Gardens','Un día de emociones y aventura en Tampa.','Cena: Golden Corral'],
-[23,'Vie','Orlando','SeaWorld','Atracciones y experiencias del mundo marino.','Cena: Golden Corral'],
-[24,'Sáb','Orlando','Día de compras','Jornada en Orlando International Premium Outlets.','Cena: Golden Corral'],
-[25,'Dom','Orlando · Miami','¡Nos vamos a Miami!','Viajamos a Miami con parada para almorzar en Fort Pierce. Llegamos, nos instalamos y descansamos.','Almuerzo en Fort Pierce'],
-[26,'Lun','Miami','Playa y Sawgrass Mills','Mañana libre de playa y tarde en Sawgrass Mills.',''],
-[27,'Mar','Miami','Brickell, Bayside y fiesta de despedida','Mañana de playa, paseo por Brickell Center y Bayside Marketplace, y fiesta de despedida a bordo de un barco.','Cena: Black Market'],
-[28,'Mié','Miami · Panamá','Regreso a casa','Desayuno, tiempo libre y traslado al aeropuerto. Conexión en Panamá.',''],
-[29,'Jue','Asunción · Corrientes','Hasta la próxima aventura','Llegada a Asunción y traslado en bus a Corrientes. Fin del viaje en el Shopping Centenario.','']];
-const tl=$('#tl');
-days.forEach((d,i)=>{const e=document.createElement('div');e.className='day';
-e.innerHTML=`<button aria-expanded="false"><span class="d">${d[0]}<small>${d[1]}</small></span><span class="t">${d[3]}<small>${d[2]}</small></span><span class="chev">▾</span></button><div class="body"><div><p>${d[4]}</p>${d[5]?'<em>'+d[5]+'</em>':''}</div></div>`;
+const days=[[13,'Mar','Corrientes','¡Comienza la aventura!','Encuentro en el Shopping Centenario de Corrientes y salida en bus a Asunción, donde empieza el viaje internacional.','','viaje','Salida'],
+[14,'Mié','Asunción · Panamá · Orlando','Bienvenidos a Orlando','Conexión en Panamá y llegada a Orlando. Paramos en Walmart para compras y vamos al hotel.','Cena: Golden Corral','viaje','Llegada'],
+[15,'Jue','Orlando','Animal Kingdom y Disney Springs','Día en Disney\'s Animal Kingdom y, más tarde, tiendas y ambiente en Disney Springs.','Cena: Golden Corral','disney','Disney'],
+[16,'Vie','Orlando','Universal Studios y noche de fiesta','Atracciones en Universal Studios y fiesta en The Wharf at Sunset Walk.','','universal','Universal'],
+[17,'Sáb','Orlando','Volcano Bay e Islands of Adventure','Una jornada completa en los parques de Universal.','Cena: Hard Rock Cafe','universal','Universal'],
+[18,'Dom','Orlando','Hollywood Studios y show de cierre','Un día de cine en Disney\'s Hollywood Studios, con show de cierre por la noche.','','disney','Disney'],
+[19,'Lun','Orlando','Epic Universe','Un nuevo mundo de aventuras con sus espacios temáticos y atracciones.','Cena: Golden Corral','universal','Universal'],
+[20,'Mar','Orlando','Magic Kingdom','Toda la magia de Disney en uno de los parques más emblemáticos del mundo.','','disney','Disney'],
+[21,'Mié','Orlando','EPCOT y show de cierre','Cultura, tecnología y entretenimiento, y el show de cierre del parque.','','disney','Disney'],
+[22,'Jue','Orlando','Busch Gardens','Un día de emociones y aventura en Tampa.','Cena: Golden Corral','otros','Tampa'],
+[23,'Vie','Orlando','SeaWorld','Atracciones y experiencias del mundo marino.','Cena: Golden Corral','otros','SeaWorld'],
+[24,'Sáb','Orlando','Día de compras','Jornada en Orlando International Premium Outlets.','Cena: Golden Corral','miami','Compras'],
+[25,'Dom','Orlando · Miami','¡Nos vamos a Miami!','Viajamos a Miami con parada para almorzar en Fort Pierce. Llegamos, nos instalamos y descansamos.','Almuerzo en Fort Pierce','miami','Miami'],
+[26,'Lun','Miami','Playa y Sawgrass Mills','Mañana libre de playa y tarde en Sawgrass Mills.','','miami','Miami'],
+[27,'Mar','Miami','Brickell, Bayside y fiesta de despedida','Mañana de playa, paseo por Brickell Center y Bayside Marketplace, y fiesta de despedida a bordo de un barco.','Cena: Black Market','miami','Miami'],
+[28,'Mié','Miami · Panamá','Regreso a casa','Desayuno, tiempo libre y traslado al aeropuerto. Conexión en Panamá.','','viaje','Regreso'],
+[29,'Jue','Asunción · Corrientes','Hasta la próxima aventura','Llegada a Asunción y traslado en bus a Corrientes. Fin del viaje en el Shopping Centenario.','','viaje','Regreso']];
+const tl=$('#tl'),tlf=$('#tl-filters');
+days.forEach(d=>{const e=document.createElement('div');e.className='day';e.dataset.cat=d[6];
+e.innerHTML=`<button aria-expanded="false"><span class="d">${d[0]}<small>${d[1]}</small></span><span class="t">${d[3]}<span class="day-tag">${d[7]}</span><small>${d[2]}</small></span><span class="chev">▾</span></button><div class="body"><div><p>${d[4]}</p>${d[5]?'<em>'+d[5]+'</em>':''}</div></div>`;
 const b=$('button',e);b.onclick=()=>{const o=e.classList.toggle('open');b.setAttribute('aria-expanded',o)};tl.append(e)});
-// packing
+if(tlf){
+  [['all','Todos'],['disney','Disney'],['universal','Universal'],['otros','Otros parques'],['miami','Miami y compras']].forEach(([k,lbl],idx)=>{
+    const b=document.createElement('button');b.type='button';b.textContent=lbl;b.setAttribute('role','tab');b.setAttribute('aria-selected',String(!idx));if(!idx)b.classList.add('on');
+    b.onclick=()=>{$$('button',tlf).forEach(x=>{x.classList.remove('on');x.setAttribute('aria-selected','false')});b.classList.add('on');b.setAttribute('aria-selected','true');$$('.day',tl).forEach(el=>el.classList.toggle('hide',k!=='all'&&el.dataset.cat!==k));if(typeof tick==='function')tick()};
+    tlf.append(b);
+  });
+}
+// packing (persistent)
 const items=['2 pares de zapatillas','Ojotas o Crocs','Pijama','9 pares de medias','6 bermudas o shorts','12 remeras','2 trajes de baño','Toalla de microfibra','2 jeans','Poncho de lluvia','Anteojos de sol','Gorra','Protector solar FPS 30+','Shampoo y enjuague','Jabón y artículos de higiene'];
-$('#pack').innerHTML=items.map(t=>`<label><input type="checkbox"><span>${t}</span></label>`).join('');
+const PACK_KEY='qv-pack-2027';
+const loadPack=()=>{try{const s=JSON.parse(localStorage.getItem(PACK_KEY)||'[]');return Array.isArray(s)?s:[]}catch(e){return []}};
+const savePack=arr=>{try{localStorage.setItem(PACK_KEY,JSON.stringify(arr))}catch(e){}};
+const packEl=$('#pack'),packCnt=$('#pack-count'),packFill=$('#pack-fill'),packReset=$('#pack-reset');
+const saved=new Set(loadPack());
+packEl.innerHTML=items.map((t,i)=>`<label><input type="checkbox" data-i="${i}"${saved.has(i)?' checked':''}><span>${t}</span></label>`).join('');
+const syncPack=()=>{const checked=$$('input:checked',packEl).map(x=>+x.dataset.i);savePack(checked);if(packCnt)packCnt.textContent=checked.length+' / '+items.length+' listos';if(packFill)packFill.style.width=Math.round((checked.length/items.length)*100)+'%';if(packReset)packReset.hidden=!checked.length};
+packEl.addEventListener('change',syncPack);
+if(packReset)packReset.onclick=()=>{$$('input',packEl).forEach(x=>x.checked=false);syncPack()};
+syncPack();
 // nav
 const nav=$('#nav'),bg=$('.burger'),ls=$$('.links a');
 function setMenu(o){nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')}
@@ -108,12 +124,15 @@ const nums=[...$$('.facts b'),...$$('.price b')];
 nums.forEach(b=>{const t=b.textContent;if(!still)b.textContent=t.replace(/[\d.]+$/,'')+'0';b.dataset.t=t});
 const io2=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io2.unobserve(x.target);const g=x.target;if(g.classList.contains('price')){setTimeout(()=>{const r=g.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.25)confetti(g)},450)}$$('b',g).forEach((b,i)=>{b.textContent=b.dataset.t;count(b,i*60)})}),{threshold:.15});
 $$('.facts,.price').forEach(g=>io2.observe(g));
-// scroll motion
-const dv=$$('.div'),bar=$('.bar'),rider=$('.rider');
+// scroll motion + route map
+const dv=$$('.div'),bar=$('.bar'),rider=$('.rider'),rmProg=$('#rm-prog'),rmStops=$$('.rm-stop'),rmWrap=$('#route-map');
+const rmLen=rmProg&&rmProg.getTotalLength?rmProg.getTotalLength():0;
+if(rmProg&&rmLen){rmProg.style.strokeDasharray=rmLen;rmProg.style.strokeDashoffset=rmLen}
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 $$('.reveal').forEach(r=>io.observe(r));
 function tick(){const vh=innerHeight;
 dv.forEach(d=>{const r=d.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height)));const s=$('svg',d);s.style.transform=`translateX(${p*(d.clientWidth-s.clientWidth)}px)`+(d.classList.contains('road')?'':` translateY(${Math.sin(p*6.3)*-10}px) rotate(${Math.cos(p*6.3)*-5}deg)`)});
+if(rmWrap&&rmProg&&rmLen){const rr=rmWrap.getBoundingClientRect(),rp=Math.min(1,Math.max(0,(vh*.82-rr.top)/(vh*.55)));rmProg.style.strokeDashoffset=(rmLen*(1-rp)).toFixed(1);rmStops.forEach(st=>st.classList.toggle('on',rp>=+(st.dataset.at||0)))}
 const r=tl.getBoundingClientRect(),h=Math.min(r.height,Math.max(0,vh*.55-r.top));bar.style.height=h+'px';rider.style.top=Math.max(0,h-22)+'px'}
 let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});addEventListener('resize',tick);tick();
 
@@ -180,4 +199,31 @@ new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){clearInterval(t
 const h=document.getElementById('hero');if(!h)return;let raf=0,vis=true;
 new IntersectionObserver(es=>es.forEach(x=>vis=x.isIntersecting)).observe(h);
 addEventListener('scroll',()=>{if(raf||!vis)return;raf=requestAnimationFrame(()=>{raf=0;const y=Math.min(scrollY,innerHeight);h.style.setProperty('--py',(y*.18).toFixed(1)+'px')})},{passive:true});
+})();
+/* pase de abordar 3D: tilt en desktop + flip frente/dorso */
+(function(){const bp=$('#bp'),front=$('.t3d-front',bp),back=$('.t3d-back',bp);if(!bp||!front||!back)return;
+$$('.tflip',bp).forEach(b=>b.onclick=()=>{const fl=bp.classList.toggle('flipped');front.setAttribute('aria-hidden',String(fl));back.setAttribute('aria-hidden',String(!fl))});
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches||still)return;
+bp.addEventListener('pointermove',e=>{if(bp.classList.contains('flipped'))return;const r=bp.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;bp.style.setProperty('--rx',((.5-py)*8).toFixed(2)+'deg');bp.style.setProperty('--ry',((px-.5)*10).toFixed(2)+'deg');bp.style.setProperty('--mx',(px*100).toFixed(1)+'%');bp.style.setProperty('--my',(py*100).toFixed(1)+'%')});
+bp.addEventListener('pointerleave',()=>{bp.style.removeProperty('--rx');bp.style.removeProperty('--ry')});
+})();
+/* FAQ acordeon */
+(function(){const list=$('#faq-list');if(!list)return;
+const faqs=[
+  ['¿Quiénes acompañan al grupo y cómo se cuidan los documentos?','El viaje cuenta con tour conductors de Quo Vadis durante todo el recorrido. Los documentos personales quedan bajo su custodia para mayor seguridad.'],
+  ['¿Qué comidas están incluidas en el paquete?','El programa incluye pensión completa: desayuno, almuerzo y cena todos los días, además de cenas temáticas previstas en el itinerario.'],
+  ['¿Qué cobertura médica tiene el viaje?','Cada pasajero cuenta con seguro de asistencia Premium con cobertura de hasta USD 500.000.'],
+  ['¿Qué equipaje se puede llevar?','Una valija despachada mediana con ruedas (70 × 54 × 31 cm, hasta 23 kg) con candado, más una mochila de mano para llevar en cabina sin objetos de valor en la bodega.'],
+  ['¿Cuánto dinero en efectivo se sugiere llevar?','La agencia sugiere un mínimo de USD 1.000 por pasajero en efectivo, preferentemente en una riñonera segura.'],
+  ['¿Cómo funciona la reserva y el plan de pagos?','Se reserva con USD 600 y se completa en etapas (30% en agosto 2026, 50% en enero y 100% en mayo 2027). Una vez señado el viaje, los servicios nuevos que se agreguen no tienen costo extra; la reserva y pagos no son reintegrables en caso de cancelación.']
+];
+faqs.forEach(([q,a])=>{const it=document.createElement('div');it.className='faq-item';it.innerHTML=`<button type="button" class="faq-q" aria-expanded="false"><span>${q}</span><span class="faq-chev" aria-hidden="true">▾</span></button><div class="faq-a"><div><p>${a}</p></div></div>`;const btn=$('.faq-q',it);btn.onclick=()=>{const o=it.classList.toggle('open');btn.setAttribute('aria-expanded',String(o))};list.append(it)});
+})();
+/* boton flotante de consulta */
+(function(){const wa=$('#wa-float'),h=$('#hero'),c=$('#contacto'),f=$('#footer-contacto');if(!wa||!h||!('IntersectionObserver' in window))return;
+let heroOn=true,endOn=false;
+const sync=()=>wa.classList.toggle('show',!heroOn&&!endOn);
+new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;sync()},{threshold:.15}).observe(h);
+const eo=new IntersectionObserver(es=>{endOn=es.some(x=>x.isIntersecting);sync()},{threshold:.05});
+if(c)eo.observe(c);if(f)eo.observe(f);
 })();
