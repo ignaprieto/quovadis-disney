@@ -1,15 +1,10 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-// theme switch
-(function(){const bs=$$('.theme-switch');if(!bs.length)return;const r=document.documentElement;
-const cur=()=>{try{if(localStorage.getItem('qv-theme')==='dark')return 'dark'}catch(e){}return 'light'};
-const sync=()=>{const d=cur()==='dark',lbl=d?'Cambiar a modo claro':'Cambiar a modo oscuro';bs.forEach(b=>{b.setAttribute('aria-checked',String(d));b.setAttribute('aria-label',lbl)})};
-bs.forEach(b=>{b.onclick=()=>{const n=cur()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('qv-theme',n)}catch(e){}sync()}});
-sync()})();
 // carousel
 const slides=$$('.slide'),dots=$('.dots');let cur=0,timer;
-const HERO_MOBILE=['img/image1-hero-mobile.webp','img/image2-hero-mobile.webp','',''];
-const HERO_IMGS=['img/image1-hero.webp','img/image2-hero.webp','','']; // pegá acá una foto por diapositiva (URL propia o data URI)
-slides.forEach((s,i)=>{if(HERO_IMGS[i]){const p=document.createElement('div');p.className='photo';p.style.setProperty('--img','url("'+HERO_IMGS[i]+'")');if(HERO_MOBILE[i]){p.style.setProperty('--imgm','url("'+HERO_MOBILE[i]+'")');p.classList.add('hasm')}s.prepend(p);s.classList.add('hasimg')}});
+const HERO_MOBILE=['img/image1-hero-mobile.webp','img/image2-hero-mobile.webp','img/image3-hero-mobile.webp','img/image4-hero-mobile.webp'];
+const HERO_IMGS=['img/image1-hero.webp','img/image2-hero.webp','img/image3-hero.webp','img/image4-hero.webp']; // pegá acá una foto por diapositiva (URL propia o data URI)
+const HERO_POS=['54% 50%','50% 48%','50% 34%','50% 45%'];
+slides.forEach((s,i)=>{if(HERO_IMGS[i]){const p=document.createElement('div');p.className='photo';p.style.setProperty('--img','url("'+HERO_IMGS[i]+'")');if(HERO_POS[i])p.style.setProperty('--pos',HERO_POS[i]);if(HERO_MOBILE[i]){p.style.setProperty('--imgm','url("'+HERO_MOBILE[i]+'")');p.classList.add('hasm')}s.prepend(p);s.classList.add('hasimg')}});
 const FX=[['fw','st'],['bl','st'],['fw','sh'],['bl','st']],COL=['#e41e2b','#fff','#2d3592','#ffd24d'];
 slides.forEach((s,i)=>{const f=document.createElement('div');f.className='fx';FX[i].forEach(t=>{const n={fw:3,bl:5,st:6,sh:2}[t];for(let k=0;k<n;k++){const e=document.createElement('i');e.className=t;e.style.cssText='left:'+Math.random()*90+'%;'+(t==='bl'?'':'top:'+Math.random()*50+'%;')+'animation-delay:'+Math.random()*6+'s;--c:'+COL[k%4];f.append(e)}});s.insertBefore(f,s.querySelector('.copy'))});
 slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Diapositiva '+(i+1));b.onclick=()=>go(i,true);dots.append(b)});
@@ -22,7 +17,7 @@ hero.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouch
 // parks
 const parks={
   'Magic Kingdom':{day:'Día 20 de julio',d:'El parque más emblemático de Disney, con el Castillo de Cenicienta.',tags:['Castillo de Cenicienta','Desfiles y show nocturno','Fantasyland y Tomorrowland'],mob:'img/parques/magic-kingdom-mobile.webp'},
-  'Animal Kingdom':{day:'Día 15 de julio',d:'Naturaleza, animales y aventuras en áreas temáticas, más paseo por Disney Springs.',tags:['Pandora · Avatar','Kilimanjaro Safaris','Disney Springs']},
+  'Animal Kingdom':{day:'Día 15 de julio',d:'Naturaleza, animales y aventuras en áreas temáticas, más paseo por Disney Springs.',tags:['Pandora · Avatar','Kilimanjaro Safaris','Disney Springs'],pc:'img/parques/animal-kingdom.webp',mob:'img/parques/animal-kingdom.webp'},
   'EPCOT':{day:'Día 21 de julio',d:'Culturas, tecnología e innovación, con show de cierre.',tags:['World Showcase','Guardians of the Galaxy','Show nocturno de cierre'],pc:'img/parques/epcot.webp',mob:'img/parques/epcot-mobile.webp'},
   'Hollywood Studios':{day:'Día 18 de julio',d:'El mundo del cine y las grandes producciones, con show de cierre.',tags:['Star Wars: Galaxy\'s Edge','Toy Story Land','Show de cierre'],pc:'img/parques/hollywood.webp',mob:'img/parques/hollywood-mobile.webp'},
   'Islands of Adventure':{day:'Día 17 de julio',d:'Mundos temáticos inspirados en películas y personajes, junto a Volcano Bay.',tags:['Mundo de Harry Potter','Jurassic World VelociCoaster','Volcano Bay'],pc:'img/parques/adventure.webp',mob:'img/parques/adventure-mobile.webp'},
@@ -32,7 +27,15 @@ const parks={
   'Busch Gardens':{day:'Día 22 de julio',d:'Montañas rusas y vida animal en Tampa, a hora y media de Orlando.',tags:['Montañas rusas extremas','Safari y fauna','Excursión a Tampa'],pc:'img/parques/busch.webp',mob:'img/parques/busch-mobile.webp'}
 };
 const pb=$('#parks'),pi=$('#parkinfo');
-Object.keys(parks).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{$$('button',pb).forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=parks[k],pic=p.pc||p.mob?`<div class="park-media${!p.pc?' is-portrait':''}"><picture>${p.mob?`<source media="(max-width: 759px)" srcset="${p.mob}">`:''}<img src="${p.pc||p.mob}" alt="${k}" decoding="async"></picture></div>`:'',tags=p.tags?`<div class="park-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:'';pi.innerHTML=`<div class="park-card anim${pic?' has-pic':''}">${pic}<div class="park-copy"><span class="park-day">${p.day}</span><h3>${k}</h3><p>${p.d}</p>${tags}</div></div>`};pb.append(b);if(!i)b.click()});
+const renderPark=(k,b,useVt)=>{
+  const run=()=>{$$('button',pb).forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=parks[k],pic=p.pc||p.mob?`<div class="park-media${!p.pc?' is-portrait':''}"><picture>${p.mob?`<source media="(max-width: 759px)" srcset="${p.mob}">`:''}<img src="${p.pc||p.mob}" alt="${k}" decoding="async"></picture></div>`:'',tags=p.tags?`<div class="park-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:'';pi.innerHTML=`<div class="park-card${useVt?'':' anim'}${pic?' has-pic':''}">${pic}<div class="park-copy"><span class="park-day">${p.day}</span><h3>${k}</h3><p>${p.d}</p>${tags}</div></div>`};
+  if(useVt&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(run);else run();
+};
+Object.keys(parks).forEach((k,i)=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>renderPark(k,b,true);pb.append(b);if(!i)renderPark(k,b,false)});
+if(pi&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  pi.addEventListener('pointermove',e=>{const c=$('.park-card',pi);if(!c)return;const r=pi.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.setProperty('--prx',((.5-py)*5).toFixed(2)+'deg');c.style.setProperty('--pry',((px-.5)*6).toFixed(2)+'deg')});
+  pi.addEventListener('pointerleave',()=>{const c=$('.park-card',pi);if(c){c.style.removeProperty('--prx');c.style.removeProperty('--pry')}});
+}
 (function(){const sec=$('#parques');if(!sec)return;const warm=()=>{const mob=innerWidth<=759;Object.values(parks).forEach(p=>{const u=mob?(p.mob||p.pc):(p.pc||p.mob);if(u){const im=new Image();im.decoding='async';im.src=u}})};if('IntersectionObserver' in window){const po=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){po.disconnect();warm()}},{rootMargin:'450px 0px'});po.observe(sec)}else warm()})();
 // itinerary
 const days=[[13,'Mar','Corrientes','¡Comienza la aventura!','Encuentro en el Shopping Centenario de Corrientes y salida en bus a Asunción, donde empieza el viaje internacional.','','viaje','Salida'],
@@ -159,7 +162,7 @@ if(CASTLE_IMG)$$('.cimg',it).forEach(e=>e.style.backgroundImage='url("'+CASTLE_I
 const cab=$('#cabin'),T=[],at=(ms,f)=>T.push(setTimeout(f,ms));
 const move=e=>{if(it.classList.contains('zoom'))return;cab.style.setProperty('--tx',((e.clientX/innerWidth-.5)*-12)+'px');cab.style.setProperty('--ty',((e.clientY/innerHeight-.5)*-8)+'px')};
 addEventListener('pointermove',move);
-const first=(innerWidth<=700&&HERO_MOBILE[0])||HERO_IMGS[0];
+const first=(innerHeight>innerWidth&&HERO_MOBILE[0])||HERO_IMGS[0];
 const pre=Promise.race([new Promise(r=>{if(!first)return r();const im=new Image();im.src=first;(im.decode?im.decode():Promise.reject()).then(r,r)}),new Promise(r=>setTimeout(r,2500))]);
 pre.then(()=>{
 at(150,()=>it.classList.add('open'));
@@ -207,12 +210,6 @@ hosts.forEach((host,i)=>{
 /* rendimiento: pausar el carrusel del hero cuando no se ve */
 (function(){const h=document.getElementById('hero');if(!h||!('IntersectionObserver' in window))return;
 new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){clearInterval(timer);timer=setInterval(()=>go(cur+1),6000)}else clearInterval(timer)}),{threshold:0}).observe(h)})();
-/* parallax suave en las fotos del hero (solo PC, sin "reducir movimiento") */
-(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||innerWidth<=700)return;
-const h=document.getElementById('hero');if(!h)return;let raf=0,vis=true;
-new IntersectionObserver(es=>es.forEach(x=>vis=x.isIntersecting)).observe(h);
-addEventListener('scroll',()=>{if(raf||!vis)return;raf=requestAnimationFrame(()=>{raf=0;const y=Math.min(scrollY,innerHeight);h.style.setProperty('--py',(y*.18).toFixed(1)+'px')})},{passive:true});
-})();
 /* pase de abordar 3D: tilt en desktop + flip frente/dorso */
 (function(){const bp=$('#bp'),front=$('.t3d-front',bp),back=$('.t3d-back',bp);if(!bp||!front||!back)return;
 $$('.tflip',bp).forEach(b=>b.onclick=()=>{const fl=bp.classList.toggle('flipped');front.setAttribute('aria-hidden',String(fl));back.setAttribute('aria-hidden',String(!fl))});
@@ -223,7 +220,7 @@ bp.addEventListener('pointerleave',()=>{bp.style.removeProperty('--rx');bp.style
 /* FAQ acordeon */
 (function(){const list=$('#faq-list');if(!list)return;
 const faqs=[
-  ['¿Quiénes acompañan al grupo y cómo se cuidan los documentos?','El viaje cuenta con tour conductors de Quo Vadis durante todo el recorrido. Los documentos personales quedan bajo su custodia para mayor seguridad.'],
+  ['¿Quiénes acompañan al grupo y cómo se cuidan los documentos?','El viaje cuenta con Coordinadores de Quo Vadis durante todo el recorrido. Los documentos personales quedan bajo su custodia para mayor seguridad.'],
   ['¿Qué comidas están incluidas en el paquete?','El programa incluye pensión completa: desayuno, almuerzo y cena todos los días, además de cenas temáticas previstas en el itinerario.'],
   ['¿Qué cobertura médica tiene el viaje?','Cada pasajero cuenta con seguro de asistencia Premium con cobertura de hasta USD 500.000.'],
   ['¿Qué equipaje se puede llevar?','Una valija despachada mediana con ruedas (70 × 54 × 31 cm, hasta 23 kg) con candado, más una mochila de mano para llevar en cabina sin objetos de valor en la bodega.'],
@@ -235,19 +232,29 @@ faqs.forEach(([q,a])=>{const it=document.createElement('div');it.className='faq-
 /* shopping brands marquee */
 (function(){const tr=$('#shop-track');if(!tr)return;
 const brands=[
-  ['Walmart','Orlando','walmart.webp'],
-  ['Disney Springs','Paseo & Tiendas','disney-springs.webp'],
-  ['Premium Outlets','Orlando','premium-outlets.webp'],
-  ['Sawgrass Mills','Miami','sawgrass-mills.webp'],
-  ['Brickell City Centre','Miami','brickell.webp'],
-  ['Nike','Deportes','nike.webp'],
-  ['Apple','Tecnología','apple.webp'],
-  ['Sephora','Beauty','sephora.webp'],
-  ['Adidas','Deportes','adidas.webp'],
-  ['Zara','Moda','zara.webp'],
-  ['LEGO','Disney Springs','lego.webp']
+  ['Disney Store','Disney Springs','disney-store.webp',1.08],
+  ['Pandora','Disney Springs','pandora-disney.webp',1.25],
+  ['Walmart','Orlando','walmart.webp',1.5],
+  ['Apple','Tecnología','apple.webp',1.35],
+  ['Sephora','Beauty','sephora.webp',1.15],
+  ['Victoria\'s Secret','Beauty & Moda','vs.webp',1.35],
+  ['Nike','Deportes','nike.webp',1.05],
+  ['Adidas','Deportes','adidas.webp',1.2],
+  ['Puma','Deportes','puma.webp',1.1],
+  ['New Balance','Deportes','new-balance.webp',1.1],
+  ['Under Armour','Deportes','under-armour.webp',1.05],
+  ['Lululemon','Deportes','lulemon.webp',1.85],
+  ['The North Face','Outdoor','north.webp',1.55],
+  ['Zara','Moda','zara.webp',1.15],
+  ['Primark','Moda','primark.webp',1.4],
+  ['Calvin Klein','Moda','calvin.webp',1.9],
+  ['Tommy Hilfiger','Moda','tommy.webp',2.1],
+  ['Polo Ralph Lauren','Moda','polo.webp',1.35],
+  ['Lacoste','Moda','lacoste.webp',1.5],
+  ['Levi\'s','Moda','levis.webp',1.65],
+  ['GAP','Moda','gap.webp',1.4]
 ];
-const mk=(clone)=>brands.map(([name,sub,file])=>`<div class="shop-card"${clone?' aria-hidden="true"':''}><div class="shop-logo"><img src="img/marcas/${file}" alt="${clone?'':name}" loading="lazy" decoding="async"><span class="shop-fallback" hidden>${name}</span></div><span class="shop-sub">${sub}</span></div>`).join('');
+const mk=(clone)=>brands.map(([name,sub,file,scale])=>`<div class="shop-card"${clone?' aria-hidden="true"':''}><div class="shop-logo"><img src="img/marcas/${file}" alt="${clone?'':name}" loading="lazy" decoding="async"${scale?` style="--s:${scale}"`:''}><span class="shop-fallback" hidden>${name}</span></div><span class="shop-sub">${sub}</span></div>`).join('');
 tr.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.hidden=true;if(e.target.nextElementSibling)e.target.nextElementSibling.hidden=false}},true);
 tr.innerHTML=mk(false)+mk(true);
 })();

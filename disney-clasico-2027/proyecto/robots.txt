@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quovadis-disney.vercel.app/sitemap.xml
