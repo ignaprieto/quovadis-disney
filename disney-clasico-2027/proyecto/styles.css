@@ -247,7 +247,7 @@ nav.pill .brand{border-radius:22px;background:transparent;box-shadow:none}
 .flogo:hover{transform:translateY(-2px)}
 .flogo .logo{width:min(250px,62vw)}
 .rights{margin-top:2.4rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.25);font-size:.85rem;opacity:.85}
-:root{--ar:2.2128;--logo:url("img/logo.webp")}
+:root{--ar:2.2128;--logo:url("img/logo.webp?v=7463b10f")}
 
 /* intro ventanillas */
 html.intro-on{overflow:hidden}
