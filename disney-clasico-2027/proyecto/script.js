@@ -21,14 +21,15 @@ hero.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouch
 // parks
 const parks={
   'Magic Kingdom':{day:'Día 20 de julio',d:'El parque más emblemático de Disney, con el Castillo de Cenicienta.',tags:['Castillo de Cenicienta','Desfiles y show nocturno','Fantasyland y Tomorrowland'],mob:'img/parques/magic-kingdom-mobile.webp'},
-  'Animal Kingdom':{day:'Día 15 de julio',d:'Naturaleza, animales y aventuras en áreas temáticas, más paseo por Disney Springs.',tags:['Pandora · Avatar','Kilimanjaro Safaris','Disney Springs'],pc:'img/parques/animal-kingdom.webp',mob:'img/parques/animal-kingdom.webp'},
+  'Animal Kingdom':{day:'Día 15 de julio',d:'Naturaleza, animales y aventuras en áreas temáticas.',tags:['Pandora · Avatar','Kilimanjaro Safaris'],pc:'img/parques/animal-kingdom.webp',mob:'img/parques/animal-kingdom.webp'},
   'EPCOT':{day:'Día 21 de julio',d:'Culturas, tecnología e innovación, con show de cierre.',tags:['World Showcase','Guardians of the Galaxy','Show nocturno de cierre'],pc:'img/parques/epcot.webp',mob:'img/parques/epcot-mobile.webp'},
   'Hollywood Studios':{day:'Día 18 de julio',d:'El mundo del cine y las grandes producciones, con show de cierre.',tags:['Star Wars: Galaxy\'s Edge','Toy Story Land','Show de cierre'],pc:'img/parques/hollywood.webp',mob:'img/parques/hollywood-mobile.webp'},
-  'Islands of Adventure':{day:'Día 17 de julio',d:'Mundos temáticos inspirados en películas y personajes, junto a Volcano Bay.',tags:['Mundo de Harry Potter','Jurassic World VelociCoaster','Volcano Bay'],pc:'img/parques/adventure.webp',mob:'img/parques/adventure-mobile.webp'},
-  'Epic Universe':{day:'Día 19 de julio',d:'El parque nuevo de Universal, con mundos inmersivos.',tags:['Super Nintendo World','Celestial Park','Mundos inmersivos'],pc:'img/parques/epic.webp',mob:'img/parques/epic-mobile.webp'},
-  'Universal Studios':{day:'Día 16 de julio',d:'Atracciones y experiencias de cine, con fiesta en The Wharf at Sunset Walk.',tags:['Diagon Alley','Simuladores de cine','Fiesta en Sunset Walk'],pc:'img/parques/universal.webp',mob:'img/parques/universal-mobile.webp'},
+  'Islands of Adventure':{day:'Día 17 de julio',d:'Mundos temáticos inspirados en películas y personajes.',tags:['Mundo de Harry Potter','Jurassic World VelociCoaster'],pc:'img/parques/adventure.webp',mob:'img/parques/adventure-mobile.webp'},
+  'Volcano Bay':{day:'Día 17 de julio',d:'Parque de agua temático de Universal con el volcán Krakatau, playa artificial y toboganes en ambiente de verano para disfrutar en traje de baño.',tags:['Parque de agua','Volcano Krakatau','Playa artificial','Verano','Traje de baño']},
+  'Epic Universe':{day:'Día 19 de julio',d:'El parque nuevo de Universal, con cinco mundos inmersivos: Celestial Park, Super Nintendo World, Dark Universe, The Wizarding World of Harry Potter e Isle of Berk.',tags:['Celestial Park','Super Nintendo World','Dark Universe','The Wizarding World of Harry Potter','Isle of Berk'],pc:'img/parques/epic.webp',mob:'img/parques/epic-mobile.webp'},
+  'Universal Studios':{day:'Día 16 de julio',d:'Atracciones y experiencias de cine.',tags:['Diagon Alley','Simuladores de cine'],pc:'img/parques/universal.webp',mob:'img/parques/universal-mobile.webp'},
   'SeaWorld':{day:'Día 23 de julio',d:'Vida marina, espectáculos y atracciones.',tags:['Montañas rusas','Espectáculos marinos','Vida oceánica'],pc:'img/parques/seaworld.webp',mob:'img/parques/seaworld-mobile.webp'},
-  'Busch Gardens':{day:'Día 22 de julio',d:'Montañas rusas y vida animal en Tampa, a hora y media de Orlando.',tags:['Montañas rusas extremas','Safari y fauna','Excursión a Tampa'],pc:'img/parques/busch.webp',mob:'img/parques/busch-mobile.webp'}
+  'Busch Gardens':{day:'Día 22 de julio',d:'Montañas rusas y vida animal en Tampa, a hora y media de Orlando.',tags:['Montañas rusas extremas','Safari y fauna'],pc:'img/parques/busch.webp',mob:'img/parques/busch-mobile.webp'}
 };
 const pb=$('#parks'),pi=$('#parkinfo');
 const renderPark=(k,b)=>{
@@ -45,9 +46,9 @@ if(pi&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(pre
 // itinerary
 const days=[[13,'Mar','Corrientes','¡Comienza la aventura!','Encuentro en el Shopping Centenario de Corrientes y salida en bus a Asunción, donde empieza el viaje internacional.','','viaje','Salida'],
 [14,'Mié','Asunción · Panamá · Orlando','Bienvenidos a Orlando','Conexión en Panamá y llegada a Orlando. Paramos en Walmart para compras y vamos al hotel.','Cena: Golden Corral','viaje','Llegada'],
-[15,'Jue','Orlando','Animal Kingdom y Disney Springs','Día en Disney\'s Animal Kingdom y, más tarde, tiendas y ambiente en Disney Springs.','Cena: Golden Corral','disney','Disney'],
-[16,'Vie','Orlando','Universal Studios y noche de fiesta','Atracciones en Universal Studios y fiesta en The Wharf at Sunset Walk.','','universal','Universal'],
-[17,'Sáb','Orlando','Volcano Bay e Islands of Adventure','Una jornada completa en los parques de Universal.','Cena: Hard Rock Cafe','universal','Universal'],
+[15,'Jue','Orlando','Animal Kingdom','Día en Disney\'s Animal Kingdom y, más tarde, tiendas.','Cena: Golden Corral','disney','Disney'],
+[16,'Vie','Orlando','Universal Studios y noche de fiesta','Atracciones en Universal Studios y fiesta por la noche.','','universal','Universal'],
+[17,'Sáb','Orlando','Islands of Adventure','Una jornada completa en los parques de Universal.','Cena: Hard Rock Cafe','universal','Universal'],
 [18,'Dom','Orlando','Hollywood Studios y show de cierre','Un día de cine en Disney\'s Hollywood Studios, con show de cierre por la noche.','','disney','Disney'],
 [19,'Lun','Orlando','Epic Universe','Un nuevo mundo de aventuras con sus espacios temáticos y atracciones.','Cena: Golden Corral','universal','Universal'],
 [20,'Mar','Orlando','Magic Kingdom','Toda la magia de Disney en uno de los parques más emblemáticos del mundo.','','disney','Disney'],
@@ -57,7 +58,7 @@ const days=[[13,'Mar','Corrientes','¡Comienza la aventura!','Encuentro en el Sh
 [24,'Sáb','Orlando','Día de compras','Jornada en Orlando International Premium Outlets.','Cena: Golden Corral','miami','Compras'],
 [25,'Dom','Orlando · Miami','¡Nos vamos a Miami!','Viajamos a Miami con parada para almorzar en Fort Pierce. Llegamos, nos instalamos y descansamos.','Almuerzo en Fort Pierce','miami','Miami'],
 [26,'Lun','Miami','Playa y Sawgrass Mills','Mañana libre de playa y tarde en Sawgrass Mills.','','miami','Miami'],
-[27,'Mar','Miami','Brickell, Bayside y fiesta de despedida','Mañana de playa, paseo por Brickell Center y Bayside Marketplace, y fiesta de despedida a bordo de un barco.','Cena: Black Market','miami','Miami'],
+[27,'Mar','Miami','Brickell, Bayside y fiesta de despedida','Mañana de playa, paseo por Brickell Center y fiesta de despedida en Bayside a bordo de un barco.','Cena: Black Market','miami','Miami'],
 [28,'Mié','Miami · Panamá','Regreso a casa','Desayuno, tiempo libre y traslado al aeropuerto. Conexión en Panamá.','','viaje','Regreso'],
 [29,'Jue','Asunción · Corrientes','Hasta la próxima aventura','Llegada a Asunción y traslado en bus a Corrientes. Fin del viaje en el Shopping Centenario.','','viaje','Regreso']];
 const tl=$('#tl'),tlf=$('#tl-filters');
@@ -230,7 +231,7 @@ bp.addEventListener('pointerleave',()=>{bp.style.removeProperty('--rx');bp.style
 (function(){const list=$('#faq-list');if(!list)return;
 const faqs=[
   ['¿Quiénes acompañan al grupo y cómo se cuidan los documentos?','El viaje cuenta con Coordinadores de Quo Vadis durante todo el recorrido. Los documentos personales quedan bajo su custodia para mayor seguridad.'],
-  ['¿Qué comidas están incluidas en el paquete?','El programa incluye pensión completa: desayuno, almuerzo y cena todos los días, además de cenas temáticas previstas en el itinerario.'],
+  ['¿Qué comidas están incluidas en el paquete?','El programa incluye pensión completa a partir de la llegada a Orlando: desayuno, almuerzo y cena todos los días, además de cenas temáticas previstas en el itinerario.'],
   ['¿Qué cobertura médica tiene el viaje?','Cada pasajero cuenta con seguro de asistencia Premium con cobertura de hasta USD 500.000.'],
   ['¿Qué equipaje se puede llevar?','Una valija despachada mediana con ruedas (70 × 54 × 31 cm, hasta 23 kg) con candado, más una mochila de mano para llevar en cabina sin objetos de valor en la bodega.'],
   ['¿Cuánto dinero en efectivo se sugiere llevar?','La agencia sugiere un mínimo de USD 1.000 por pasajero en efectivo, preferentemente en una riñonera segura.'],
