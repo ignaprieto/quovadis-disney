@@ -136,7 +136,7 @@ if(priceCta&&contactoSec){
 const shareBtn=$('#share-btn');
 if(shareBtn){
   shareBtn.onclick=()=>{
-    const txt='Mirá este viaje grupal a Disney y Miami (13 al 29 de julio de 2027) con Quo Vadis · 17 días, 9 parques, USD 5.650: '+location.href.split('#')[0];
+    const txt='Mirá este viaje grupal a Disney y Miami (13 al 29 de julio de 2027) con Quo Vadis · 17 días, 10 parques, USD 5.650: '+location.href.split('#')[0];
     if(navigator.share){navigator.share({title:'Disney 2027 · Quo Vadis',text:'Mirá este viaje grupal a Disney y Miami (13 al 29 de julio de 2027) con Quo Vadis · USD 5.650',url:location.href.split('#')[0]}).catch(()=>{})}
     else{open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}
   };
